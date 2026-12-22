@@ -1,0 +1,281 @@
+(function () {
+  "use strict";
+  var CONFIG = window.CONFIG || {};
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+
+  /* Saludo personalizado en la portada: ?para=Nombre */
+  function personalizar() {
+    var bruto = new URLSearchParams(location.search).get("para");
+    if (!bruto) return;
+    var limpio = bruto.replace(/[\p{Cc}\p{Cf}]/gu, " ").replace(/\s+/g, " ").trim();
+    var nombre = Array.from(limpio).slice(0, 40).join("").trim();
+    if (nombre) { $("#para").textContent = "Para " + nombre; $("#para").hidden = false; }
+  }
+
+  /* Respaldo de las animaciones por scroll donde el navegador no trae animation-timeline. */
+  function avance() {
+    if (CSS.supports("animation-timeline: view()") || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var caps = document.querySelectorAll(".cap"), pedido = 0;
+    function medir() {
+      pedido = 0;
+      caps.forEach(function (c) {
+        var r = c.getBoundingClientRect(), tramo = r.height - innerHeight;
+        c.style.setProperty("--p", tramo > 0 ? Math.min(1, Math.max(0, -r.top / tramo)).toFixed(4) : "1");
+      });
+    }
+    function pedir() { if (!pedido) pedido = requestAnimationFrame(medir); }
+    addEventListener("scroll", pedir, { passive: true });
+    addEventListener("resize", pedir);
+    medir();
+    document.documentElement.classList.add("sin-timeline");
+  }
+
+  function versos() {
+    var caps = CONFIG.capitulos || {};
+    document.querySelectorAll("[data-verso]").forEach(function (p) {
+      var linea = String((caps[p.dataset.verso] || {}).verso || "").trim();
+      if (linea) { p.textContent = linea; p.hidden = false; }
+    });
+  }
+
+  /* Música. Nada suena hasta que alguien toca un tema.
+     Con embeds, reproductor oficial de YouTube con la canción completa.
+     Con data-embeds="off", donde no se permiten reproductores externos: adelanto en mp3 y enlace a la canción. */
+  function musica() {
+    var embeds = document.documentElement.dataset.embeds !== "off";
+    var pantalla = $("#pantalla"), caratula = $("#caratula"), panel = $("#sonido"), hueco = $("#sonido-video"), titulo = $("#sonido-titulo"), boton = $("#sonido-boton");
+    var temas = Array.from(document.querySelectorAll(".tema")), audio = null, sonando = null, urls = {}, carga = null;
+
+    $("#aviso-musica").textContent = embeds
+      ? "Canciones completas, desde YouTube."
+      : "Acá suena un adelanto. Sin dormir y las canciones completas se abren en YouTube.";
+
+    function marcar(enlace) {
+      sonando = enlace;
+      temas.forEach(function (t) { if (t === enlace) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current"); });
+    }
+    function marco(d) {
+      var f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(d.video) + "?autoplay=1&playsinline=1&rel=0&start=" + Number(d.inicio || 0);
+      f.title = "Kiann, " + d.titulo;
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      f.referrerPolicy = "strict-origin-when-cross-origin";
+      return f;
+    }
+    function parar() {
+      if (audio) audio.pause();
+      hueco.replaceChildren(); panel.hidden = true;
+      pantalla.replaceChildren(caratula);
+      marcar(null);
+    }
+    function enPantalla(enlace) {
+      parar(); marcar(enlace);
+      if (enlace.closest("#escuchar")) { pantalla.replaceChildren(marco(enlace.dataset)); return; }
+      hueco.replaceChildren(marco(enlace.dataset));
+      titulo.textContent = enlace.dataset.titulo;
+      boton.textContent = "Cerrar";
+      panel.hidden = false;
+    }
+
+    /* Adelantos */
+    function pistas() {
+      if (!carga) carga = new Promise(function (listo) {
+        var s = document.createElement("script");
+        s.src = "audio/pistas.js"; s.onload = s.onerror = function () { listo(); };
+        document.head.append(s);
+      });
+      return carga;
+    }
+    function fuente(id) {
+      var b64 = (window.PISTAS || {})[id];
+      if (!b64) return "audio/" + id + ".mp3";
+      if (!urls[id]) {
+        var bin = atob(b64), n = bin.length, bytes = new Uint8Array(n);
+        while (n--) bytes[n] = bin.charCodeAt(n);
+        urls[id] = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+      }
+      return urls[id];
+    }
+    function adelanto(enlace) {
+      if (sonando === enlace) { parar(); return; }
+      parar(); marcar(enlace);
+      if (!audio) { audio = new Audio(); audio.setAttribute("playsinline", ""); audio.addEventListener("ended", parar); }
+      // Dentro del toque: desbloquea el elemento en iPhone mientras carga la pista.
+      audio.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
+      var p = audio.play(); if (p) p.catch(function () {});
+      if (enlace.dataset.portada) caratula.src = enlace.dataset.portada;
+      titulo.textContent = "Adelanto: " + enlace.dataset.titulo;
+      boton.textContent = "Parar";
+      panel.hidden = false;
+      pistas().then(function () {
+        if (sonando !== enlace) return;
+        audio.src = fuente(enlace.dataset.pista);
+        var q = audio.play(); if (q) q.catch(function () { if (sonando === enlace) parar(); });
+      });
+    }
+
+    temas.forEach(function (enlace) {
+      if (!embeds && !(enlace.dataset.pista && enlace.closest("#escuchar"))) { enlace.target = "_blank"; enlace.rel = "noopener"; }
+      enlace.addEventListener("click", function (e) {
+        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        if (embeds) { e.preventDefault(); enPantalla(enlace); return; }
+        if (enlace.target === "_blank") { parar(); return; }
+        e.preventDefault(); adelanto(enlace);
+      });
+    });
+    boton.addEventListener("click", parar);
+    if (!embeds) pistas();
+  }
+
+  /* Cifras que cuentan una vez, al entrar en pantalla. */
+  function cuentas() {
+    if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var mirar = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        mirar.unobserve(e.target);
+        var n = e.target, fin = n.textContent, tope = Number(fin.replace(/\./g, "")), t0 = performance.now();
+        n.style.minWidth = n.offsetWidth + "px";
+        (function paso() {
+          var k = Math.min(1, (performance.now() - t0) / 1400);
+          n.textContent = k === 1 ? fin : window.Simulador.formato(tope * (1 - Math.pow(1 - k, 4)));
+          if (k < 1) requestAnimationFrame(paso);
+        })();
+      });
+    }, { threshold: .6 });
+    document.querySelectorAll("[data-cuenta]").forEach(function (n) { mirar.observe(n); });
+  }
+
+  function simulador() {
+    var S = window.Simulador, mandos = $("#mandos"), espera = 0;
+    function calcular(avisar) {
+      var n = Number($('input[name="lanzamientos"]:checked').value), r = S.comparar(n), f = S.formato;
+      $("#supuesto").textContent = S.titulo(n);
+      $('[data-v="hoy"]').textContent = f(r.hoy);
+      $('[data-v="campana"]').textContent = f(r.campana.desde) + " a " + f(r.campana.hasta);
+      $('[data-v="costo"]').textContent = "USD " + f(r.costo.desde) + " a " + f(r.costo.hasta);
+      if (!avisar) return;
+      clearTimeout(espera);
+      espera = setTimeout(function () {
+        $("#lectura").textContent = "Hoy, unas " + f(r.hoy) + " vistas. Con inversión, entre " + f(r.campana.desde) + " y " + f(r.campana.hasta) + ". Es un escenario.";
+      }, 500);
+    }
+    mandos.addEventListener("input", function () { calcular(true); });
+    calcular(false);
+    mandos.hidden = false;
+  }
+
+  /* Contacto */
+  function mail() {
+    var valor = String(CONFIG.email || "").trim();
+    if (!/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(valor)) return;
+    var a = $("#canal-mail");
+    a.href = "mailto:" + valor;
+    $("strong", a).textContent = valor;
+    a.hidden = false;
+  }
+
+  function telefono() {
+    var valor = String(CONFIG.telefono || "").trim();
+    if (!/^\+[\d ]{8,20}$/.test(valor)) return;
+    var a = $("#canal-telefono");
+    a.href = "tel:" + valor.replace(/ /g, "");
+    $("strong", a).textContent = valor;
+    a.hidden = false;
+  }
+
+  function destino() {
+    try {
+      var u = new URL(String(CONFIG.contactEndpoint || "").trim());
+      var local = u.hostname === "localhost" || u.hostname === "127.0.0.1";
+      return u.protocol === "https:" || (local && u.protocol === "http:") ? u.href : "";
+    } catch (_) { return ""; }
+  }
+
+  function formulario() {
+    var url = destino();
+    if (!url) return;
+    var form = $("#formulario"), boton = $("button", form), rotulo = $("span", boton), estado = $("#estado");
+    var campos = ["nombre", "empresa", "mail", "motivo", "mensaje"];
+    var enviando = false;
+
+    var revisar = {
+      nombre: function (v) { return v ? "" : "Escribí tu nombre."; },
+      empresa: function () { return ""; },
+      mail: function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? "" : "Escribí un mail válido, como nombre@empresa.com."; },
+      motivo: function (v) { return v ? "" : "Elegí un motivo."; },
+      mensaje: function (v) { return Array.from(v).length >= 10 ? "" : "Escribí un mensaje de al menos 10 caracteres."; }
+    };
+    function marcar(n, texto) {
+      var c = form.elements[n];
+      if (texto) c.setAttribute("aria-invalid", "true"); else c.removeAttribute("aria-invalid");
+      $("#e-" + n).textContent = texto;
+    }
+    function primerError() {
+      var malo = campos.find(function (n) { return form.elements[n].getAttribute("aria-invalid"); });
+      if (malo) form.elements[malo].focus();
+      return !!malo;
+    }
+    campos.forEach(function (n) {
+      form.elements[n].addEventListener("input", function () { if (this.getAttribute("aria-invalid")) marcar(n, revisar[n](this.value.trim())); });
+    });
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+      if (enviando) return;
+      estado.textContent = "";
+      var datos = {};
+      campos.forEach(function (n) { datos[n] = form.elements[n].value.trim(); marcar(n, revisar[n](datos[n])); });
+      if (primerError()) return;
+      datos.extra = form.elements.extra.value;
+
+      enviando = true;
+      boton.setAttribute("aria-disabled", "true");
+      rotulo.textContent = "Enviando";
+      estado.textContent = "Enviando el mensaje.";
+      var corte = new AbortController();
+      var reloj = setTimeout(function () { corte.abort(); }, 15000);
+      var aviso = "";
+      try {
+        var r = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos), signal: corte.signal, credentials: "omit" });
+        var cuerpo = await r.json().catch(function () { return {}; });
+        if (r.ok && cuerpo.ok === true) {
+          form.reset();
+          form.hidden = true;
+          var listo = document.createElement("p");
+          listo.className = "fuerte"; listo.id = "enviado"; listo.tabIndex = -1;
+          listo.setAttribute("role", "status");
+          listo.textContent = "Mensaje enviado. Ya le llegó a Kiann.";
+          form.after(listo);
+          listo.focus();
+          return;
+        }
+        if (r.status === 429) aviso = "Ya se enviaron varios mensajes desde esta conexión. Probá más tarde o escribí por Instagram.";
+        else if (r.status === 422 && cuerpo.campos) {
+          campos.forEach(function (n) { if (cuerpo.campos.indexOf(n) > -1) marcar(n, revisar[n](datos[n]) || "Revisá este campo."); });
+          aviso = "El mensaje no se envió. Revisá los campos marcados.";
+        } else aviso = "El mensaje no se envió. Probá de nuevo o escribí por Instagram.";
+      } catch (_) {
+        aviso = corte.signal.aborted
+          ? "No hubo respuesta a tiempo y no sabemos si el mensaje llegó. Escribí por Instagram para confirmarlo."
+          : "No se pudo conectar. Revisá tu conexión y probá de nuevo, o escribí por Instagram.";
+      } finally {
+        clearTimeout(reloj);
+        enviando = false;
+        boton.removeAttribute("aria-disabled");
+        rotulo.textContent = "Enviar mensaje";
+      }
+      estado.textContent = aviso;
+      primerError();
+    });
+
+    var canales = $("#canales");
+    canales.before(form);
+    form.hidden = false;
+    form.parentElement.classList.add("con-form");
+  }
+
+  function probar(f) { try { f(); } catch (err) { console.error(err); } }
+  [personalizar, avance, versos, musica, cuentas, simulador, mail, telefono, formulario].forEach(probar);
+})();

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es" data-embeds="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kiann, artista y compositor</title>
+<meta name="description" content="Kiann, artista y compositor de trap y urbano. Su música, sus números y lo que busca: management y sello.">
+<meta name="theme-color" content="#01030d">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kiannnx.github.io/">
+<link rel="canonical" href="https://kiannnx.github.io/">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Kiann, artista y compositor">
+<meta property="og:description" content="Artista y compositor de trap y urbano. De Mendoza, Argentina. En Marbella, España.">
+<meta property="og:image" content="https://kiannnx.github.io/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kiann recostado bajo una luz blanca, en una habitación azul">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icono.png">
+<link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script src="config.js" defer></script>
+<script src="simulador.js" defer></script>
+<script src="mundo.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#contacto">Ir al contacto</a>
+<i class="progreso" aria-hidden="true"></i>
+<canvas id="mundo" aria-hidden="true" hidden></canvas>
+
+<header class="barra">
+  <nav aria-label="Principal">
+    <a href="#escuchar">Música</a>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#inversion">Inversión</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main id="contenido">
+
+  <section class="portada" id="inicio" aria-labelledby="nombre">
+    <div class="portada-foto">
+      <img src="img/kiann-1200.webp" srcset="img/kiann-1200.webp 1200w, img/kiann-2160.webp 2160w" sizes="(min-width: 800px) 56vw, 100vw" width="2160" height="3836" fetchpriority="high"
+           alt="Kiann visto desde abajo en luz azul, con gorra, un cigarrillo encendido y una pantalla blanca sobre la cabeza">
+    </div>
+    <div class="portada-texto">
+      <p class="para" id="para" hidden></p>
+      <h1 id="nombre">Kiann</h1>
+      <p class="portada-que">Artista y compositor de trap y urbano. Busco management y sello.</p>
+      <ul class="pruebas">
+        <li><b>16</b> lanzamientos</li>
+        <li><b>45.100</b> vistas en YouTube</li>
+        <li><b>USD 0</b> en videoclips y publicidad</li>
+      </ul>
+      <div class="acciones">
+        <a class="panel" href="#escuchar"><span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg>Escuchar</span></a>
+        <a class="linea" href="#contacto">Contactar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="escuchar" id="escuchar" aria-labelledby="t-escuchar">
+    <h2 id="t-escuchar">Escuchá</h2>
+    <div class="reproductor">
+      <div class="pantalla" id="pantalla"><img id="caratula" src="img/portada-sin-dormir.webp" width="1000" height="1000" alt=""></div>
+      <div>
+        <ul class="temas">
+          <li><a class="tema" href="https://www.youtube.com/watch?v=Lc9js_Q7wk4" data-video="Lc9js_Q7wk4" data-inicio="0" data-pista="" data-titulo="Sin dormir" data-portada="img/portada-sin-dormir.webp"><img src="img/portada-sin-dormir.webp" width="1000" height="1000" alt=""><span><strong>Sin dormir</strong><span>Con Young.Dolla$ing, 2026</span></span><i class="play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></a></li>
+          <li><a class="tema" href="https://www.youtube.com/watch?v=Ylp-oapjc5c" data-video="Ylp-oapjc5c" data-inicio="0" data-pista="palomino" data-titulo="Palomino" data-portada="img/portada-perdon-mama.webp"><img src="img/portada-perdon-mama.webp" width="1000" height="1000" alt=""><span><strong>Palomino</strong><span>Perdón mamá, voy a ser artista, 2025</span></span><i class="play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></a></li>
+          <li><a class="tema" href="https://www.youtube.com/watch?v=TYx295yFGAM" data-video="TYx295yFGAM" data-inicio="0" data-pista="hermes" data-titulo="Hermes" data-portada="img/portada-perdon-mama.webp"><img src="img/portada-perdon-mama.webp" width="1000" height="1000" alt=""><span><strong>Hermes</strong><span>Perdón mamá, voy a ser artista, 2025</span></span><i class="play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></a></li>
+          <li><a class="tema" href="https://www.youtube.com/watch?v=WVwDuh6lrVM&amp;t=638s" data-video="WVwDuh6lrVM" data-inicio="638" data-pista="flashes" data-titulo="Flashes" data-portada="img/portada-trap-time.webp"><img src="img/portada-trap-time.webp" width="1000" height="1000" alt=""><span><strong>Flashes</strong><span>Con Mayro y BOGDAN, Trap Time, 2025</span></span><i class="play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></a></li>
+        </ul>
+        <p class="nota" id="aviso-musica"></p>
+        <nav class="plataformas" aria-label="Escuchar en plataformas"><a href="https://open.spotify.com/artist/5KGoGiyVIeFmZ9TvVEf6nN">Spotify</a>
+        <a href="https://music.apple.com/es/artist/kiann/1741552532">Apple Music</a>
+        <a href="https://www.youtube.com/@Kiannmusic">YouTube</a></nav>
+      </div>
+    </div>
+  </section>
+
+  <section class="numeros" id="numeros" aria-labelledby="t-numeros">
+    <h2 id="t-numeros"><span class="cifra" data-cuenta>45.100</span> vistas sin videoclips ni publicidad</h2>
+    <div class="reparto" role="img" aria-label="De 45.100 vistas: 23.501 de la versión de Yo sé, unas 10.800 de Shorts y 10.831 de música propia">
+      <i style="flex:23501;--c:#3d74ff"></i><i style="flex:10831;--c:#f1f5ff"></i><i style="flex:10800;--c:#5a6a94"></i>
+    </div>
+    <dl class="reparto-datos">
+      <div style="--c:#3d74ff"><dt>23.501</dt><dd>en mi versión de <a href="https://www.youtube.com/watch?v=du6NUmpVQiE">Yo sé, de Yan Block y TORRRES</a></dd></div>
+      <div style="--c:#f1f5ff"><dt>10.831</dt><dd>en mi música propia</dd></div>
+      <div style="--c:#5a6a94"><dt>10.800</dt><dd>en ocho Shorts, aproximadas</dd></div>
+    </dl>
+    <p class="nota">Datos de YouTube al 22 de diciembre de 2026.</p>
+  </section>
+
+  <section class="sobre" id="sobre-mi" aria-labelledby="t-sobre">
+    <div class="sobre-foto"><img src="img/trap-time.webp" width="1546" height="1300" loading="lazy" alt="Retrato de Kiann en blanco y negro, de perfil, con lentes negros y campera inflable"></div>
+    <div class="sobre-texto">
+      <h2 id="t-sobre">Sobre mí</h2>
+      <p class="fuerte">Escribo, compongo, mezclo, masterizo y diseño mi propia música. Siempre estoy creando y explorando.</p>
+      <p>Tengo 26 años y soy de Mendoza, Argentina. En 2022 me mudé solo a España para dedicarme a la música, y desde entonces construyo mi carrera en paralelo a mi trabajo.</p>
+      <p>Soy responsable, constante y maduro, y le dedico al estudio el tiempo que el proyecto necesite.</p>
+      <dl>
+        <div><dt>Base</dt><dd>Marbella, España</dd></div>
+        <div><dt>En plataformas</dt><dd>Desde 2023</dd></div>
+        <div><dt>Equipo</dt><dd>Young.Dolla$ing, productor y mi mano derecha. SixtyRecords. Una red de beatmakers y productores jóvenes.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cap origen mundo" id="origen" data-mundo="origen" aria-labelledby="t-origen">
+    <div class="escena">
+      <div class="origen-foto"><img class="an alejar" src="img/origen.webp" width="1546" height="1548" loading="lazy" alt="Portada del EP: una foto de Kiann cuando era bebé, con el título Perdón mamá, voy a ser artista"></div>
+      <div class="origen-texto">
+        <h2 id="t-origen" class="an entrar" style="--a:0;--b:26">Un EP en cuatro días</h2>
+        <p class="fuerte an entrar" style="--a:20;--b:48">Perdón mamá, voy a ser artista. Cinco temas. La mezcla, el máster, la portada y los visuales los hice yo.</p>
+        <p class="verso" data-verso="origen" hidden></p>
+        <div class="acciones an entrar" style="--a:40;--b:64"><a class="panel tema" href="https://www.youtube.com/watch?v=bZMvGmq85GE" data-video="bZMvGmq85GE" data-inicio="0" data-pista="palomino" data-titulo="Perdón mamá, voy a ser artista"><span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg>Escuchar el EP</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cap flashes mundo" id="flashes" data-mundo="flashes" aria-labelledby="t-flashes">
+    <div class="escena">
+      <img class="flashes-foto" src="img/trap-time.webp" width="1546" height="1300" loading="lazy" alt="Kiann de perfil con lentes negros y campera inflable blanca, sobre fondo naranja">
+      <h2 id="t-flashes" class="an subir">Trap Time</h2>
+      <div class="flashes-texto">
+        <p class="fuerte an entrar" style="--a:10;--b:36">Mi LP de 2025 con Young.Dolla$ing. Nueve temas, veintinueve minutos.</p>
+        <p class="verso" data-verso="flashes" hidden></p>
+        <div class="acciones"><a class="panel tema" href="https://www.youtube.com/watch?v=WVwDuh6lrVM" data-video="WVwDuh6lrVM" data-inicio="0" data-pista="flashes" data-titulo="Trap Time"><span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg>Escuchar el LP</span></a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cap sin-dormir mundo" id="sin-dormir" data-mundo="sin-dormir" aria-labelledby="t-sin-dormir">
+    <div class="escena">
+      <div class="sin-dormir-foto"><img class="an alejar" src="img/sin-dormir-2560.webp" width="2560" height="1440" loading="lazy" alt="Kiann recostado en una habitación azul, bajo una pantalla de luz blanca y entre humo"></div>
+      <h2 id="t-sin-dormir" class="an subir">Sin dormir</h2>
+      <div class="sin-dormir-texto">
+        <p class="fuerte an entrar" style="--a:14;--b:40">Mi trabajo más reciente, de octubre de 2026. Próximamente en todas las plataformas.</p>
+        <div>
+          <p class="verso" data-verso="sin-dormir" hidden></p>
+          <div class="acciones"><a class="panel tema" href="https://www.youtube.com/watch?v=Lc9js_Q7wk4" data-video="Lc9js_Q7wk4" data-inicio="0" data-pista="" data-titulo="Sin dormir"><span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg>Ver el video</span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="simulador" id="inversion" aria-labelledby="t-inversion">
+    <h2 id="t-inversion">Con inversión</h2>
+    <p class="fuerte">Hasta hoy puse solo mi tiempo. Esto es lo que cambia con presupuesto.</p>
+
+    <table class="versus">
+      <thead><tr><td></td><th scope="col">Hasta hoy</th><th scope="col">Con presupuesto</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Video</th><td>Visualizers míos</td><td>Videoclip profesional</td></tr>
+        <tr><th scope="row">Sonido</th><td>Lo mezclo yo o Young.<wbr>Dolla$ing</td><td>Ingeniero de mezcla y máster</td></tr>
+        <tr><th scope="row">Arte</th><td>Lo diseño yo</td><td>Diseñador y fotos</td></tr>
+        <tr><th scope="row">Campaña</th><td>Nunca hice</td><td>USD 3.000 por lanzamiento</td></tr>
+        <tr><th scope="row">Costo por lanzamiento</th><td>USD 0</td><td>USD 5.130 a 11.550</td></tr>
+        <tr><th scope="row">Vistas por lanzamiento (incluye las pagadas)</th><td>275</td><td>64.975 a 323.501</td></tr>
+      </tbody>
+    </table>
+
+    <div class="mandos" id="mandos" hidden>
+      <fieldset>
+        <legend>¿Cuántos lanzamientos al año?</legend>
+        <div class="opciones">
+          <label><input type="radio" name="lanzamientos" value="1"><span>1</span></label>
+          <label><input type="radio" name="lanzamientos" value="3"><span>3</span></label>
+          <label><input type="radio" name="lanzamientos" value="6" checked><span>6</span></label>
+          <label><input type="radio" name="lanzamientos" value="12"><span>12</span></label>
+        </div>
+      </fieldset>
+    </div>
+
+    <h3 class="supuesto" id="supuesto">Vistas de 6 lanzamientos en un año</h3>
+    <dl class="barras">
+      <div style="--w:0.0009"><dt>Hasta hoy, solo</dt><dd><i aria-hidden="true"></i><b data-v="hoy">1.650</b></dd></div>
+      <div class="mejor campana" style="--w:1"><dt>Con inversión: producción y campaña paga</dt><dd><i aria-hidden="true"></i><b data-v="campana">389.850 a 1.941.006</b></dd></div>
+    </dl>
+    <p class="fuerte">Inversión total: <span data-v="costo">USD 30.780 a 69.300</span></p>
+    <p id="lectura" class="oculto" role="status"></p>
+    <p class="aviso">Escenario con mis números y costos de mercado, no es una promesa.</p>
+
+    <details>
+      <summary>Cómo se calcula</summary>
+      <p>275 es la mediana de mis 18 videos de música propia. 4.975 es el EP completo, mi mejor lanzamiento propio. 23.501 es Yo sé, una versión de Yan Block y TORRRES, que ya era un tema conocido. El escenario supone que cada lanzamiento con producción llega a uno de esos dos niveles, y le suma las vistas pagadas de la campaña.</p>
+        <p>No hay un dato fiable de cuánto multiplica las vistas un videoclip, por eso no uso ninguno. Costos: videoclip independiente de USD 2.000 a 8.000 (<a href="https://pixo.video/es/blog/how-much-does-a-music-video-cost">Pixo, 2026</a>), más mezcla, máster y portada a los precios de arriba. La campaña supone USD 3.000 por lanzamiento a USD 0,01 a 0,05 por vista (<a href="https://www.chartlex.com/blog/youtube-ads-cost-musicians">Chartlex, 2026</a>): entre 60.000 y 300.000 vistas pagadas por lanzamiento.</p>
+      
+    </details>
+    <details>
+      <summary>Cuánto vale lo que ya hice con mi tiempo</summary>
+      <p class="valor-total"><span>USD</span> <b data-cuenta>1.093</b> <span>a</span> <b data-cuenta>4.667</b></p>
+      <ul class="valor-filas">
+      <li data-k="mezcla" style="--desde:0.1778;--ancho:0.8222">
+        <h3>Mezcla y máster</h3><p>Los 5 temas de Perdón mamá, voy a ser artista.</p>
+        <i aria-hidden="true"></i><strong>USD 400 a 2.250</strong>
+      </li>
+      <li data-k="alcance" style="--desde:0.1524;--ancho:0.6107">
+        <h3>Alcance</h3><p>34.332 vistas de mis videos, al precio de comprarlas en publicidad.</p>
+        <i aria-hidden="true"></i><strong>USD 343 a 1.717</strong>
+      </li>
+      <li data-k="visuales" style="--desde:0.1111;--ancho:0.1111">
+        <h3>Visuales</h3><p>5 visualizers, uno por tema del EP.</p>
+        <i aria-hidden="true"></i><strong>USD 250 a 500</strong>
+      </li>
+      <li data-k="arte" style="--desde:0.0444;--ancho:0.0444">
+        <h3>Arte</h3><p>La portada del EP y el arte de Sin dormir.</p>
+        <i aria-hidden="true"></i><strong>USD 100 a 200</strong>
+      </li>
+    </ul>
+      <p class="nota">Es una estimación del valor de mercado, no dinero cobrado. Cuenta solo trabajo mío que está acreditado; no suma los Shorts, los beats ni las horas de composición. Precios: mezcla de USD 50 a 300 y máster de 30 a 150 por tema (<a href="https://modelosdeplandenegocios.com/blogs/news/cuanto-cuesta-grabar-estudio-grabacion">Modelos de Plan de Negocios</a>); portadas y videos con letra de 50 a 100 en pedidos publicados en <a href="https://es.fiverr.com/viduboy">Fiverr</a>, usados también como referencia para los visualizers; vista pagada de 0,01 a 0,05 (<a href="https://www.chartlex.com/blog/youtube-ads-cost-musicians">Chartlex, 2026</a>).</p>
+    </details>
+  </section>
+
+  <section class="apostar" id="por-que" aria-labelledby="t-apostar">
+    <img src="img/gracie-bon.webp" width="1546" height="1270" loading="lazy" alt="Kiann cabeza abajo, en blanco y negro, con lentes y grillz, junto al título Gracie Bon en letra gótica">
+    <div>
+      <h2 id="t-apostar">Invertir en mí es ganar o ganar</h2>
+      <dl>
+        <div><dt>Creatividad constante</dt><dd>16 lanzamientos en mi canal, y no paro de crear.</dd></div>
+        <div><dt>Menos costos</dt><dd>Escribo, mezclo, masterizo y diseño. Cada dólar rinde más.</dd></div>
+        <div><dt>Velocidad</dt><dd>Un EP completo en cuatro días.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="disco" id="musica" aria-labelledby="t-disco">
+    <div class="disco-cabeza"><h2 id="t-disco">Discografía</h2></div>
+    <ul class="tira" tabindex="0" aria-labelledby="t-disco">
+      <li><a href="https://www.youtube.com/watch?v=Lc9js_Q7wk4"><img src="img/portada-sin-dormir.webp" width="1000" height="1000" loading="lazy" alt=""><strong>Sin dormir</strong><span>Con Young.Dolla$ing, 2026</span><span>YouTube</span></a></li>
+      <li><a href="https://open.spotify.com/album/0GFBGnA4eOMs87tGbPVG4s"><img src="img/portada-idwf.webp" width="1000" height="1000" loading="lazy" alt=""><strong>IDWF</strong><span>Matte con Kiann y Mahya Kalo, 2026</span><span>Spotify</span></a></li>
+      <li><a href="https://open.spotify.com/album/3u8ktYVbwhVg2sBSnAQAF3"><img src="img/portada-trap-time.webp" width="1000" height="1000" loading="lazy" alt=""><strong>Trap Time</strong><span>LP con Young.Dolla$ing, 2025</span><span>Spotify</span></a></li>
+      <li><a href="https://open.spotify.com/album/7nfDadwnzWiWO3dVJSSCqK"><img src="img/portada-perdon-mama.webp" width="1000" height="1000" loading="lazy" alt=""><strong>Perdón mamá, voy a ser artista</strong><span>EP, 2025</span><span>Spotify</span></a></li>
+      <li><a href="https://open.spotify.com/album/63Dd09R8hjWQeKenG6sKig"><img src="img/portada-hottoy.webp" width="1000" height="1000" loading="lazy" alt=""><strong>Hottoy</strong><span>Con Young.Dolla$ing, 2025</span><span>Spotify</span></a></li>
+      <li><a href="https://open.spotify.com/album/5EUefR5CmOudvKHDAetQMy"><img src="img/portada-gracie-bon.webp" width="1000" height="1000" loading="lazy" alt=""><strong>Gracie Bon</strong><span>Con Young.Dolla$ing y Iannmadethis, 2025</span><span>Spotify</span></a></li>
+    </ul>
+  </section>
+
+  <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+    <h2 id="t-contacto">Hablemos</h2>
+    <div class="busco">
+      <div><h3>Management</h3><p>Un equipo que trabaje mano a mano conmigo para conseguir shows, inversión y videoclips.</p></div>
+      <div><h3>Sello discográfico</h3><p>Un contrato que me permita crecer y llevar el proyecto más lejos.</p></div>
+    </div>
+    <p class="fuerte">Les propongo una reunión para mostrarles el proyecto y lo que viene.</p>
+
+    <div class="canales" id="canales">
+      <a id="canal-mail" hidden><span>Mail</span><strong></strong></a>
+      <a id="canal-telefono" hidden><span>Teléfono</span><strong></strong></a>
+      <a href="https://www.instagram.com/bengoleaa_/"><span>Instagram</span><strong>@bengoleaa_</strong></a>
+    </div>
+
+    <form id="formulario" method="post" novalidate hidden>
+      <div class="campo">
+        <label for="f-nombre">Nombre</label>
+        <input id="f-nombre" name="nombre" autocomplete="name" maxlength="80" required aria-describedby="e-nombre">
+        <p class="error" id="e-nombre"></p>
+      </div>
+      <div class="campo">
+        <label for="f-empresa">Empresa <span>(opcional)</span></label>
+        <input id="f-empresa" name="empresa" autocomplete="organization" maxlength="120" aria-describedby="e-empresa">
+        <p class="error" id="e-empresa"></p>
+      </div>
+      <div class="campo">
+        <label for="f-mail">Mail</label>
+        <input id="f-mail" name="mail" type="email" inputmode="email" autocomplete="email" maxlength="254" required aria-describedby="e-mail">
+        <p class="error" id="e-mail"></p>
+      </div>
+      <div class="campo">
+        <label for="f-motivo">Motivo</label>
+        <select id="f-motivo" name="motivo" required aria-describedby="e-motivo">
+          <option value="">Elegí uno</option>
+          <option value="sello">Sello</option>
+          <option value="management">Management</option>
+          <option value="booking">Booking</option>
+          <option value="colaboracion">Colaboración</option>
+          <option value="otro">Otro</option>
+        </select>
+        <p class="error" id="e-motivo"></p>
+      </div>
+      <div class="campo ancho">
+        <label for="f-mensaje">Mensaje</label>
+        <textarea id="f-mensaje" name="mensaje" rows="5" maxlength="3000" required aria-describedby="e-mensaje"></textarea>
+        <p class="error" id="e-mensaje"></p>
+      </div>
+      <div class="trampa" aria-hidden="true">
+        <label for="f-extra">No completes este campo</label>
+        <input id="f-extra" name="extra" tabindex="-1" autocomplete="off">
+      </div>
+      <div class="ancho envio">
+        <button class="panel" type="submit"><span>Enviar mensaje</span></button>
+        <p id="estado" role="status" tabindex="-1"></p>
+      </div>
+    </form>
+  </section>
+</main>
+
+<footer class="pie">
+  <p>Kiann con SixtyRecords</p>
+  <nav aria-label="Redes">
+    <a href="https://www.youtube.com/@Kiannmusic">YouTube</a>
+    <a href="https://open.spotify.com/artist/5KGoGiyVIeFmZ9TvVEf6nN">Spotify</a>
+    <a href="https://music.apple.com/es/artist/kiann/1741552532">Apple Music</a>
+    <a href="https://www.instagram.com/bengoleaa_/">Instagram</a>
+    <a href="https://twitter.com/itskiannn_">X</a>
+    <a href="https://www.instagram.com/sixtyrecords60/">SixtyRecords</a>
+  </nav>
+</footer>
+
+<aside class="sonido" id="sonido" aria-label="Música" hidden>
+  <div class="sonido-video" id="sonido-video"></div>
+  <p id="sonido-titulo"></p>
+  <button type="button" id="sonido-boton">Cerrar</button>
+</aside>
+</body>
+</html>
