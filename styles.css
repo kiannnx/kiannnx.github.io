@@ -185,7 +185,8 @@ button.panel[aria-disabled="true"] { opacity: .75; cursor: progress; }
 .pie nav a:hover { text-decoration: underline; text-underline-offset: .35em; }
 
 /* Portada */
-.portada { position: relative; display: flex; align-items: flex-end; min-height: 100svh; overflow: hidden; background: var(--noche); }
+.portada { background: var(--noche); }
+.portada-escena { position: relative; display: flex; align-items: flex-end; min-height: 100svh; overflow: hidden; }
 .portada-foto { position: absolute; inset: 60px 0 auto; height: 62svh; -webkit-mask-image: linear-gradient(#000 66%, transparent); mask-image: linear-gradient(#000 66%, transparent); }
 .portada-foto img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; }
 .portada-texto { position: relative; width: 100%; padding: 0 var(--m) clamp(28px, 5svh, 64px); }
@@ -297,6 +298,54 @@ button.panel[aria-disabled="true"] { opacity: .75; cursor: progress; }
   .sin-dormir-foto { height: 100svh; -webkit-mask-image: linear-gradient(#000 62%, rgb(0 0 0 / .25)); mask-image: linear-gradient(#000 62%, rgb(0 0 0 / .25)); }
   .sin-dormir-texto { grid-template-columns: 1fr auto; gap: 48px; align-items: end; }
 }
+/* Escenas 3D (3d.js). Sin WebGL o con movimiento reducido la clase no se pone y queda la página fija. */
+.lienzo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.con-3d .portada { height: 250svh; background: #000; }
+.con-3d .portada-escena { position: sticky; top: 0; height: 100svh; }
+.portada.lista .portada-foto { visibility: hidden; }
+.con-3d .portada h1 { animation: none; }
+.sin-dormir.lista .sin-dormir-foto img { visibility: hidden; }
+
+.con-3d .numeros { height: 330svh; padding: 0; background: #000; }
+.con-3d .numeros-escena { position: sticky; top: 0; display: flex; flex-direction: column; justify-content: center; height: 100svh; padding: 0 var(--m); overflow: clip; }
+.con-3d .cifra { width: max-content; font-size: min(29vw, 46svh); opacity: 0; }
+.con-3d .reparto { height: clamp(96px, 15svh, 190px); visibility: hidden; margin-block: 28px 20px; }
+.con-3d .reparto-datos { opacity: 0; }
+.con-3d .numeros-escena > :not(.lienzo) { position: relative; z-index: 1; }
+
+.con-3d .tira { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; padding: 0; }
+.con-3d .disco { position: relative; overflow: clip; }
+.anillo3d { margin-top: 8px; }
+.lienzo-anillo { position: static; display: block; height: min(58svh, 640px); touch-action: pan-y; cursor: grab; }
+.lienzo-anillo:active { cursor: grabbing; }
+.anillo-pie { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 40px); padding: 0 var(--m); }
+.anillo-pie a { flex: 0 1 26em; min-height: 6.6em; text-align: center; text-decoration: none; }
+.anillo-pie strong { display: block; font: 400 clamp(1.75rem, 4vw, 3.25rem)/1.1 var(--cartel); text-transform: uppercase; }
+.anillo-pie span { display: block; color: #c4cbdc; }
+.anillo-pie span:last-child { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: .3em; }
+.anillo-pie button { flex: none; width: 56px; height: 56px; border: 0; background: none; cursor: pointer; }
+.anillo-pie svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2.5; }
+
+.letras { perspective: 700px; }
+.con-3d .letras { animation: none; clip-path: none; }
+.letras span { display: inline-block; white-space: nowrap; transform-style: preserve-3d; }
+.letras i { display: inline-block; font-style: normal; transform-origin: 50% 100% -.3em; will-change: transform; }
+
+.con-3d .flashes { height: 260svh; }
+.orbita { --radio: min(62vw, 58svh); position: absolute; inset: 0; perspective: 1300px; perspective-origin: 50% 40%; }
+.orbita-eje, .orbita-aro { position: absolute; inset: 0; transform-style: preserve-3d; }
+.orbita-aro { inset: 34svh 0 auto 50%; width: 0; height: 0; }
+.orbita b { position: absolute; font: 400 min(27vw, 25svh)/1 var(--serif); color: #0a0302; }
+.orbita img { position: absolute; left: 50%; top: 3svh; width: auto; max-width: none; height: min(62svh, 118vw); translate: -50% 0; }
+@media (min-width: 800px) {
+  .orbita { --radio: min(33vw, 72svh); }
+  .orbita-eje { left: 22vw; }
+  .orbita-aro { top: 50svh; }
+  .orbita b { font-size: min(13.5vw, 30svh); }
+  .orbita img { top: 2svh; height: 98svh; }
+  .con-3d .flashes-texto { max-width: 34vw; }
+}
+
 /* Pantallas bajas (celular acostado, zoom alto): sin escenas fijas, el contenido fluye. */
 @media (max-height: 559px) {
   .cap { height: auto; }
