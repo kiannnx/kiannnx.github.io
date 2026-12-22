@@ -267,9 +267,6 @@ button.panel[aria-disabled="true"] { opacity: .75; cursor: progress; }
 
 @media (min-width: 800px) {
   .barra { padding-top: 20px; }
-  .portada-foto { inset: 0 0 0 auto; width: 56vw; height: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }
-  .portada-foto img { object-position: 50% 48%; }
-  .portada h1 { font-size: min(25vw, 54svh, 30rem); }
   .reproductor { grid-template-columns: 1.45fr 1fr; gap: 56px; align-items: start; }
   .reparto-datos { grid-template-columns: repeat(3, 1fr); gap: 32px; }
   .reparto-datos div { grid-template-columns: 1fr; gap: 4px; align-content: start; }
@@ -286,7 +283,13 @@ button.panel[aria-disabled="true"] { opacity: .75; cursor: progress; }
   .apostar > img { max-width: none; }
   .apostar > div { padding: 88px var(--m) 0 0; }
 }
-@media (min-width: 800px) and (min-height: 560px) {
+/* Pantallas apaisadas. Una tablet de pie usa la composición del teléfono. */
+@media (min-width: 800px) and (min-aspect-ratio: 1/1) {
+  .portada-foto { inset: 0 0 0 auto; width: 56vw; height: auto; -webkit-mask: linear-gradient(90deg, transparent, #000 34%); mask: linear-gradient(90deg, transparent, #000 34%); }
+  .portada-foto img { object-position: 50% 48%; }
+  .portada h1 { font-size: min(25vw, 54svh, 30rem); }
+}
+@media (min-width: 800px) and (min-height: 560px) and (min-aspect-ratio: 1/1) {
   .origen .escena { grid-template: 1fr / minmax(0, min(60vw, 100svh)) 1fr; }
   .origen-foto img { object-position: 50% 30%; }
   .origen-texto { align-content: end; padding: 0 var(--m) 9svh; gap: 28px; }
@@ -302,6 +305,8 @@ button.panel[aria-disabled="true"] { opacity: .75; cursor: progress; }
 .lienzo { position: absolute; inset: 0; width: 100%; height: 100%; }
 .con-3d .portada { height: 250svh; background: #000; }
 .con-3d .portada-escena { position: sticky; top: 0; height: 100svh; }
+/* "Escuchá" sube mientras la pantalla se apaga: sin tramo negro vacío. */
+.con-3d .escuchar { margin-top: -50svh; padding-top: 18svh; background: linear-gradient(transparent 50svh, #000 50svh); scroll-margin-top: -9svh; }
 .portada.lista .portada-foto { visibility: hidden; }
 .con-3d .portada h1 { animation: none; }
 .sin-dormir.lista .sin-dormir-foto img { visibility: hidden; }
@@ -313,10 +318,10 @@ button.panel[aria-disabled="true"] { opacity: .75; cursor: progress; }
 .con-3d .reparto-datos { opacity: 0; }
 .con-3d .numeros-escena > :not(.lienzo) { position: relative; z-index: 1; }
 
-.con-3d .tira { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; padding: 0; }
+.disco.lista .tira { display: none; }
 .con-3d .disco { position: relative; overflow: clip; }
 .anillo3d { margin-top: 8px; }
-.lienzo-anillo { position: static; display: block; height: min(58svh, 640px); touch-action: pan-y; cursor: grab; }
+.lienzo-anillo { position: static; display: block; height: min(58svh, 640px, 108vw); touch-action: pan-y; cursor: grab; }
 .lienzo-anillo:active { cursor: grabbing; }
 .anillo-pie { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 40px); padding: 0 var(--m); }
 .anillo-pie a { flex: 0 1 26em; min-height: 6.6em; text-align: center; text-decoration: none; }
@@ -332,12 +337,15 @@ button.panel[aria-disabled="true"] { opacity: .75; cursor: progress; }
 .letras i { display: inline-block; font-style: normal; transform-origin: 50% 100% -.3em; will-change: transform; }
 
 .con-3d .flashes { height: 260svh; }
-.orbita { --radio: min(62vw, 58svh); position: absolute; inset: 0; perspective: 1300px; perspective-origin: 50% 40%; }
+.flashes.lista .flashes-foto { display: none; }
+.flashes.lista h2 { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.flashes-texto > p { --salto: 14px; }
+.orbita { --radio: min(64vw, 58svh); position: absolute; inset: 0; perspective: 1300px; perspective-origin: 50% 40%; }
 .orbita-eje, .orbita-aro { position: absolute; inset: 0; transform-style: preserve-3d; }
-.orbita-aro { inset: 34svh 0 auto 50%; width: 0; height: 0; }
+.orbita-aro { inset: 40svh 0 auto 50%; width: 0; height: 0; }
 .orbita b { position: absolute; font: 400 min(27vw, 25svh)/1 var(--serif); color: #0a0302; }
-.orbita img { position: absolute; left: 50%; top: 3svh; width: auto; max-width: none; height: min(62svh, 118vw); translate: -50% 0; }
-@media (min-width: 800px) {
+.orbita img { position: absolute; left: 50%; top: 3svh; width: auto; max-width: none; height: min(74svh, 142vw); translate: -50% 0; }
+@media (min-width: 800px) and (min-aspect-ratio: 1/1) {
   .orbita { --radio: min(33vw, 72svh); }
   .orbita-eje { left: 22vw; }
   .orbita-aro { top: 50svh; }
@@ -355,6 +363,23 @@ button.panel[aria-disabled="true"] { opacity: .75; cursor: progress; }
   .flashes-foto { height: 62vw; }
   .sin-dormir-foto { height: 72vw; }
   .origen-texto { padding-block: 40px; }
+}
+
+@media (max-height: 559px) {
+  .portada-texto { padding-top: 68px; }
+  .portada h1 { font-size: min(25vw, 40svh); }
+  .portada-que { max-width: 30em; }
+  /* Si el teléfono se acuesta con las escenas ya puestas, vuelve la página fija. */
+  .con-3d .portada, .con-3d .numeros, .con-3d .cap { height: auto; }
+  .con-3d .portada-escena, .con-3d .numeros-escena { position: relative; height: auto; min-height: 100svh; }
+  .con-3d .numeros-escena { padding-block: 60px; }
+  .con-3d .escuchar { margin-top: 0; padding-top: var(--aire); background: #000; scroll-margin-top: 0; }
+  .con-3d .lienzo:not(.lienzo-anillo), .orbita { display: none; }
+  .portada.lista .portada-foto, .sin-dormir.lista .sin-dormir-foto img, .con-3d .reparto { visibility: visible; }
+  .con-3d .numeros h2, .con-3d .cifra, .con-3d .reparto-datos, .con-3d .numeros .nota { opacity: 1 !important; transform: none !important; }
+  .flashes.lista .flashes-foto { display: block; }
+  .flashes.lista h2 { position: relative; width: auto; height: auto; padding-inline: calc(var(--m) - .03em) 0; overflow: visible; clip-path: none; }
+  .con-3d .lienzo-anillo { height: 72svh; }
 }
 
 /* Movimiento. Solo transform y opacity. Sin él, todo queda visible en su lugar final. */
@@ -396,8 +421,8 @@ button.panel[aria-disabled="true"] { opacity: .75; cursor: progress; }
   .correr { --n: correr; --a: 4; --b: 92; }
   .brotar { --n: brotar; transform-origin: 50% 50%; }
 }
-@keyframes entrar { from { opacity: 0; transform: translateY(48px); } }
-@keyframes alejar { from { transform: scale(1.32); } }
+@keyframes entrar { from { opacity: 0; transform: translateY(var(--salto, 48px)); } }
+@keyframes alejar { from { transform: scale(1.06); } }
 @keyframes acercar { from { transform: scale(.94); } }
 @keyframes subir { from { transform: translateY(38%); } }
 @keyframes brotar { from { opacity: 0; } }

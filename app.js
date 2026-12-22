@@ -135,6 +135,7 @@
       es.forEach(function (e) {
         if (!e.isIntersecting) return;
         mirar.unobserve(e.target);
+        if (e.target.closest(".con-3d .numeros")) return; // ahí el número lo forman las partículas
         var n = e.target, fin = n.textContent, tope = Number(fin.replace(/\./g, "")), t0 = performance.now();
         n.style.minWidth = n.offsetWidth + "px";
         (function paso() {
