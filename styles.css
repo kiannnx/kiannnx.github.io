@@ -150,14 +150,14 @@ tbody th { white-space: nowrap; }
 .apostar dd { margin-top: 4px; max-width: 30em; }
 
 /* Hecho en 20 minutos */
-.beat20 { display: grid; gap: clamp(28px, 4vw, 56px); padding: var(--aire) var(--m); background: var(--azul); }
+.beat20 { position: relative; isolation: isolate; overflow: hidden; padding: var(--aire) var(--m); background: #000; }
 .beat20 h2 { font-size: clamp(3.5rem, 11vw, 11rem); }
-.beat20 canvas { display: block; width: 100%; height: clamp(120px, 24vw, 300px); }
+.beat20 canvas { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
+.beat20-hueco { height: clamp(280px, 46vw, 560px); }
 .beat20-texto { display: grid; gap: 16px; justify-items: start; }
 .beat20-texto .fuerte { max-width: 26em; }
 .beat20-texto .panel { margin-top: 8px; }
-html:not(.con-beat) .si-suena, .con-beat span.no-suena { display: none; }
-.con-beat button.no-suena { visibility: hidden; }
+html:not(.con-beat) .si-suena, .con-beat .no-suena { display: none; }
 
 /* Control del beat */
 .beat { position: fixed; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; padding: 0 16px 0 0; padding-bottom: env(safe-area-inset-bottom); background: var(--noche); color: #fff; }

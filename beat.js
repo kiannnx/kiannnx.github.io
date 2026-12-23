@@ -1,8 +1,8 @@
 /* El beat de fondo, en bucle. Los navegadores no dejan sonar nada hasta el primer toque: ahí entra, bajito.
-   Se calla solo cuando suena una canción o se cambia de pestaña. DURA y ONDA salen de herramientas/beat.py. */
+   Se calla solo cuando suena una canción o se cambia de pestaña. DURA sale de herramientas/beat.py. */
 (function () {
   "use strict";
-  var DURA = 52.2449, MARGEN = .1, ONDA = [36,19,19,21,17,17,17,16,17,15,17,15,18,16,19,17,29,34,29,34,27,37,28,35,28,32,28,30,27,37,45,57,53,53,53,51,54,55,54,51,54,56,55,48,55,57,56,54,52,54,53,52,54,55,54,51,53,55,55,47,52,55,65,74,77,80,52,36,35,80,83,81,83,81,82,81,81,81,83,81,83,79,51,61,74,82,83,81,82,82,82,82,81,82,83,82,93,80,53,72,38,87,89,81,88,87,82,88,89,86,89,99,93,80,52,82,84,88,89,88,87,87,82,99,86,87,94,99];
+  var DURA = 52.2449, MARGEN = .1;
   var $ = function (s) { return document.querySelector(s); };
   var Contexto = window.AudioContext || window.webkitAudioContext;
   var panel = $("#beat"), boton = $("#beat-boton"), volumen = $("#beat-volumen"), seccion = $("#hecho-en-20"), onda = $("#beat-onda");
@@ -12,7 +12,7 @@
   function guardar(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
   var previo = parseFloat(leer("beat-volumen"));
   var quiere = leer("beat") !== "no", nivel = previo > 0 && previo <= 1 ? previo : .4;
-  var cancion = false, ctx = null, ganancia = null, oido = null, fuente = null, carga = null, inicio = 0, suena = false, pausa = 0;
+  var cancion = false, ctx = null, ganancia = null, oido = null, fuente = null, carga = null, suena = false, pausa = 0;
 
   function datos() {
     if (document.documentElement.dataset.embeds === "off") {
@@ -31,7 +31,7 @@
   function crear() {
     ctx = new Contexto();
     ganancia = ctx.createGain(); ganancia.gain.value = 0;
-    oido = ctx.createAnalyser(); oido.fftSize = 1024;
+    oido = ctx.createAnalyser(); oido.fftSize = 4096; oido.smoothingTimeConstant = .55; oido.minDecibels = -95; oido.maxDecibels = -8;
     oido.connect(ganancia); ganancia.connect(ctx.destination);
     ctx.onstatechange = actualizar;
     bajar().then(function (b) {
@@ -39,7 +39,7 @@
     }).then(function (audio) {
       fuente = ctx.createBufferSource(); fuente.buffer = audio; fuente.loop = true;
       fuente.loopStart = MARGEN; fuente.loopEnd = MARGEN + DURA;
-      fuente.connect(oido); inicio = ctx.currentTime; fuente.start(0, MARGEN);
+      fuente.connect(oido); fuente.start(0, MARGEN);
       actualizar();
     }).catch(function (e) { console.error(e); panel.hidden = true; });
   }
@@ -69,7 +69,7 @@
   }
   function alternar() { if (suena) { quiere = false; guardar("beat", "no"); actualizar(); } else activar(); }
   boton.addEventListener("click", alternar);
-  $("#beat-escuchar").addEventListener("click", activar);
+  $("#beat-escuchar").addEventListener("click", alternar);
   volumen.addEventListener("input", function () {
     var v = volumen.value / 100;
     if (v === 0) { quiere = false; guardar("beat", "no"); actualizar(); volumen.value = 0; return; }
@@ -90,34 +90,89 @@
   function soltar() { gestos.forEach(function (g) { document.removeEventListener(g, primero); }); }
   gestos.forEach(function (g) { document.addEventListener(g, primero, { passive: true }); });
 
-  /* La onda del beat, con lo que ya sonó en blanco. Late con el sonido real. */
-  var lapiz = onda.getContext("2d"), muestras = null, pedido = 0, seVe = false, golpe = 0;
+  /* El espectro: las frecuencias reales del beat. Graves en el centro, agudos hacia los bordes.
+     Varias capas de luz siguen a la primera con retraso, y el bombo enciende el fondo. */
+  var lapiz = onda.getContext("2d"), hueco = $(".beat20-hueco"), pedido = 0, seVe = false, antes = 0, reloj = 0;
   var quieto = matchMedia("(prefers-reduced-motion: reduce)");
+  var N = 44, crudo = null, techo = .5, bombo = 0, brillo = 0;
+  // Cada capa: rapidez al subir y al bajar, alto, color y opacidad del relleno, color y grosor del borde.
+  var CAPAS = [
+    { sube: 7, baja: 1.6, alto: 1.12, relleno: "20,52,190", a: .5, linea: "rgba(40,84,235,.55)", g: 1.5 },
+    { sube: 13, baja: 3, alto: 1, relleno: "61,116,255", a: .5, linea: "rgba(95,141,255,.8)", g: 1.5 },
+    { sube: 24, baja: 5.5, alto: .84, relleno: "120,165,255", a: .55, linea: "rgba(190,212,255,.9)", g: 1.5 },
+    { sube: 45, baja: 9, alto: .62, relleno: "235,242,255", a: .85, linea: "#fff", g: 2 }
+  ].map(function (c) { c.v = new Float32Array(N); return c; });
+  var meta = new Float32Array(N);
+
+  function escuchar(dt) {
+    var i, k, max = 0;
+    if (!suena) { // en silencio, una marea lenta
+      for (i = 0; i < N; i++) meta[i] = (.1 + .07 * Math.sin(reloj * .9 - i * .33) + .05 * Math.sin(reloj * .53 + i * .71)) * (1 - i / N * .6);
+      bombo += (.12 - bombo) * Math.min(1, dt * 3);
+      return;
+    }
+    if (!crudo) crudo = new Uint8Array(oido.frequencyBinCount);
+    oido.getByteFrequencyData(crudo);
+    var hz = ctx.sampleRate / oido.fftSize;
+    for (i = 0; i < N; i++) { // bandas parejas al oído, de 35 a 13.000 Hz
+      var a = 35 * Math.pow(371, i / N) / hz, b = Math.max(a + 1, 35 * Math.pow(371, (i + 1) / N) / hz), s = 0, n = 0;
+      for (k = Math.floor(a); k < b; k++) { s = Math.max(s, crudo[k]); n++; }
+      if (b - a <= 1.01) { var f = a - Math.floor(a); s = crudo[Math.floor(a)] * (1 - f) + crudo[Math.floor(a) + 1] * f; }
+      meta[i] = s / 255 * (.86 + .34 * i / N);
+      max = Math.max(max, meta[i]);
+    }
+    techo += (Math.max(.42, max) - techo) * Math.min(1, dt * (max > techo ? 6 : .5)); // la intro suave también se ve
+    for (i = 0; i < N; i++) meta[i] = Math.pow(Math.min(1, Math.max(0, (meta[i] / techo - .34) / .66)), 1.7);
+    var grave = (meta[1] + meta[2] + meta[3] + meta[4]) / 4;
+    // Cuando el beat todavía no tiene graves, el centro acompaña al resto en vez de quedar plano.
+    var nivelMedio = 0; for (i = 0; i < N; i++) nivelMedio = Math.max(nivelMedio, meta[i]);
+    for (i = 0; i < 22; i++) meta[i] = Math.max(meta[i], nivelMedio * (.5 + .16 * Math.sin(reloj * 2.3 - i * .6)) * (1 - i / 60));
+    bombo += (grave - bombo) * Math.min(1, dt * (grave > bombo ? 30 : 5));
+  }
+  function trazar(puntos) {
+    lapiz.moveTo(puntos[0], puntos[1]);
+    for (var i = 2; i < puntos.length - 2; i += 2) lapiz.quadraticCurveTo(puntos[i], puntos[i + 1], (puntos[i] + puntos[i + 2]) / 2, (puntos[i + 1] + puntos[i + 3]) / 2);
+    lapiz.lineTo(puntos[puntos.length - 2], puntos[puntos.length - 1]);
+  }
   function dibujar() { if (!pedido && seVe) pedido = requestAnimationFrame(cuadro); }
-  function cuadro() {
+  function cuadro(ahora) {
     pedido = 0;
     var d = Math.min(devicePixelRatio || 1, 2), w = onda.clientWidth, h = onda.clientHeight;
     if (!w) return;
     if (onda.width !== Math.round(w * d) || onda.height !== Math.round(h * d)) { onda.width = Math.round(w * d); onda.height = Math.round(h * d); }
-    lapiz.setTransform(d, 0, 0, d, 0, 0); lapiz.clearRect(0, 0, w, h);
-    var parte = fuente ? ((ctx.currentTime - inicio) % DURA) / DURA : 0, max = 0;
-    if (suena && !quieto.matches) {
-      if (!muestras) muestras = new Uint8Array(oido.fftSize);
-      oido.getByteTimeDomainData(muestras);
-      for (var i = 0; i < muestras.length; i++) max = Math.max(max, Math.abs(muestras[i] - 128) / 128);
-    }
-    golpe = Math.max(max, golpe * .9);
-    var junta = w < 600 ? 2 : 1, n = ONDA.length / junta, paso = w / n, ancho = Math.max(2, paso * .62);
-    for (var k = 0; k < n; k++) {
-      var v = Math.max(ONDA[k * junta], ONDA[k * junta + junta - 1]) / 99, lugar = (k + .5) / n;
-      var cerca = Math.exp(-Math.pow((lugar - parte) * 9, 2)) * golpe;
-      var alto = Math.max(3, h * Math.min(1, v * .62 + cerca * .38));
-      lapiz.fillStyle = lugar <= parte ? "#fff" : "#5f8dff";
-      lapiz.fillRect(k * paso + (paso - ancho) / 2, (h - alto) / 2, ancho, alto);
-    }
-    if (suena) dibujar();
+    var dt = antes ? Math.min(.05, (ahora - antes) / 1000) : .016; antes = ahora; reloj += dt;
+    escuchar(dt);
+    brillo += ((suena ? 1 : .5) - brillo) * Math.min(1, dt * 3);
+    var x0 = w / 2, y0 = hueco.offsetTop + hueco.offsetHeight * .56, alto = hueco.offsetHeight * .5, medio = w * .5;
+    lapiz.setTransform(d, 0, 0, d, 0, 0);
+    lapiz.globalCompositeOperation = "source-over"; lapiz.clearRect(0, 0, w, h);
+    lapiz.globalCompositeOperation = "lighter";
+    // Resplandor del bombo
+    var radio = Math.max(w * .62, alto * 1.9) * (.86 + bombo * .3), luz = lapiz.createRadialGradient(x0, y0, 0, x0, y0, radio);
+    luz.addColorStop(0, "rgba(30,78,235," + (.16 + bombo * .5) * brillo + ")"); luz.addColorStop(.45, "rgba(14,42,150," + (.12 + bombo * .22) * brillo + ")"); luz.addColorStop(1, "rgba(4,12,60,0)");
+    lapiz.fillStyle = luz; lapiz.fillRect(0, 0, w, h);
+    CAPAS.forEach(function (c, z) {
+      var i, puntos = [], abajo = [], m;
+      for (i = 0; i < N; i++) c.v[i] += (meta[i] - c.v[i]) * (1 - Math.exp(-dt * (meta[i] > c.v[i] ? c.sube : c.baja)));
+      for (i = -N + 1; i < N; i++) {
+        var k = Math.abs(i), p = k / (N - 1), v = c.v[k] * .5 + (c.v[Math.max(0, k - 1)] + c.v[Math.min(N - 1, k + 1)]) * .25;
+        m = Math.pow(1 - p * p, .8); // se afina hasta cero en los bordes
+        var onda2 = Math.sin(p * 9 * (i < 0 ? -1 : 1) + reloj * (1.1 + z * .3) + z) * .025 * (1 - v);
+        var y = Math.max(.004, v + onda2 * (.4 + v)) * m * c.alto * alto, x = x0 + (i < 0 ? -1 : 1) * Math.pow(p, .86) * medio;
+        puntos.push(x, y0 - y); abajo.push(x, y0 + y * .5);
+      }
+      [[puntos, y0 - alto * c.alto, 1], [abajo, y0 + alto * c.alto * .5, .42]].forEach(function (q) {
+        var g = lapiz.createLinearGradient(0, y0, 0, q[1]);
+        g.addColorStop(0, "rgba(" + c.relleno + "," + .04 * q[2] + ")"); g.addColorStop(1, "rgba(" + c.relleno + "," + c.a * q[2] * brillo + ")");
+        lapiz.beginPath(); trazar(q[0]); lapiz.closePath(); lapiz.fillStyle = g; lapiz.fill();
+        lapiz.beginPath(); trazar(q[0]); lapiz.strokeStyle = c.linea; lapiz.lineJoin = "round";
+        lapiz.globalAlpha = .13 * q[2] * brillo; lapiz.lineWidth = c.g * 6; lapiz.stroke();
+        lapiz.globalAlpha = q[2] * brillo; lapiz.lineWidth = c.g; lapiz.stroke(); lapiz.globalAlpha = 1;
+      });
+    });
+    if (!quieto.matches) dibujar();
   }
-  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seVe = e[e.length - 1].isIntersecting; dibujar(); }).observe(seccion);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (e) { seVe = e[e.length - 1].isIntersecting; antes = 0; dibujar(); }).observe(seccion);
   addEventListener("resize", dibujar);
 
   panel.hidden = false;
