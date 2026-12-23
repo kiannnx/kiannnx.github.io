@@ -149,6 +149,26 @@ tbody th { white-space: nowrap; }
 .apostar dt { font-size: clamp(1.625rem, 2.6vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
 .apostar dd { margin-top: 4px; max-width: 30em; }
 
+/* Hecho en 20 minutos */
+.beat20 { display: grid; gap: clamp(28px, 4vw, 56px); padding: var(--aire) var(--m); background: var(--azul); }
+.beat20 h2 { font-size: clamp(3.5rem, 11vw, 11rem); }
+.beat20 canvas { display: block; width: 100%; height: clamp(120px, 24vw, 300px); }
+.beat20-texto { display: grid; gap: 16px; justify-items: start; }
+.beat20-texto .fuerte { max-width: 26em; }
+.beat20-texto .panel { margin-top: 8px; }
+html:not(.con-beat) .si-suena, .con-beat span.no-suena { display: none; }
+.con-beat button.no-suena { visibility: hidden; }
+
+/* Control del beat */
+.beat { position: fixed; right: 0; bottom: 0; z-index: 3; display: flex; align-items: center; padding: 0 16px 0 0; padding-bottom: env(safe-area-inset-bottom); background: var(--noche); color: #fff; }
+.beat.tapado { display: none; }
+.beat button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.beat svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; }
+.beat .altavoz { fill: currentColor; stroke-linejoin: round; }
+.beat [aria-pressed="false"] .ondas, .beat [aria-pressed="true"] .cruz { display: none; }
+.beat input { width: 88px; height: 48px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; accent-color: #3d74ff; cursor: pointer; }
+.beat :focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
+
 /* Discografía */
 .disco { padding-block: var(--aire) clamp(48px, 6vw, 88px); background: #000; }
 .disco-cabeza { padding-inline: var(--m); }
@@ -388,7 +408,7 @@ button.panel[aria-disabled="true"] { opacity: .75; cursor: progress; }
   @supports (animation-timeline: view()) {
     .progreso { animation: avanzar linear both; animation-timeline: scroll(root); }
     .portada h1 { animation: alejarse linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }
-    .escuchar h2, .sobre h2, .simulador h2, .apostar h2, .disco h2, .contacto h2 { animation: telon linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+    .escuchar h2, .sobre h2, .simulador h2, .apostar h2, .beat20 h2, .disco h2, .contacto h2 { animation: telon linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
     .temas li, .sobre-texto > p, .sobre dl div, .versus tbody tr, .apostar dl div, .busco > div { animation: surgir linear both; animation-timeline: view(); animation-range: entry 0% cover 20%; }
     .sobre-foto img, .apostar > img { animation: foto linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
     .tira { perspective-origin: 50% 50%; }

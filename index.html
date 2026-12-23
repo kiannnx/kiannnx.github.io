@@ -24,6 +24,7 @@
 <script src="simulador.js" defer></script>
 <script src="mundo.js" defer></script>
 <script src="app.js" defer></script>
+<script src="beat.js" defer></script>
 <script src="3d.js" defer></script>
 </head>
 <body>
@@ -232,6 +233,16 @@
     </div>
   </section>
 
+  <section class="beat20" id="hecho-en-20" aria-labelledby="t-beat">
+    <h2 id="t-beat">Hecho en 20 minutos</h2>
+    <canvas id="beat-onda" aria-hidden="true"></canvas>
+    <div class="beat20-texto">
+      <p class="fuerte"><span class="si-suena">De hecho, el beat que está sonando ahora mismo</span><span class="no-suena">De hecho, el beat de esta página</span> nació en 20 minutos, exclusivamente para este portafolio.</p>
+      <p>Gracias, Young.Dolla$ing.</p>
+      <button class="panel no-suena" type="button" id="beat-escuchar"><span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg>Escuchar el beat</span></button>
+    </div>
+  </section>
+
   <section class="disco" id="musica" aria-labelledby="t-disco">
     <div class="disco-cabeza"><h2 id="t-disco">Discografía</h2></div>
     <ul class="tira" tabindex="0" aria-labelledby="t-disco">
@@ -314,6 +325,11 @@
     <a href="https://www.instagram.com/sixtyrecords60/">SixtyRecords</a>
   </nav>
 </footer>
+
+<aside class="beat" id="beat" aria-label="Beat de fondo" hidden>
+  <button type="button" id="beat-boton" aria-pressed="false" aria-label="Activar el beat"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="altavoz" d="M3 9v6h4l6 5V4L7 9z"/><path class="ondas" d="M16 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="cruz" d="m16.5 9 5 6m0-6-5 6"/></svg></button>
+  <input type="range" id="beat-volumen" min="0" max="100" step="5" value="40" aria-label="Volumen del beat">
+</aside>
 
 <aside class="sonido" id="sonido" aria-label="Música" hidden>
   <div class="sonido-video" id="sonido-video"></div>

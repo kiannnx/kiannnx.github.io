@@ -63,19 +63,22 @@
       f.referrerPolicy = "strict-origin-when-cross-origin";
       return f;
     }
-    function parar() {
+    function avisar(si) { document.dispatchEvent(new CustomEvent("cancion", { detail: si })); }
+    function parar(sigue) {
       if (audio) audio.pause();
       hueco.replaceChildren(); panel.hidden = true;
       pantalla.replaceChildren(caratula);
       marcar(null);
+      if (sigue !== true) avisar(false);
     }
     function enPantalla(enlace) {
-      parar(); marcar(enlace);
-      if (enlace.closest("#escuchar")) { pantalla.replaceChildren(marco(enlace.dataset)); return; }
+      parar(true); marcar(enlace);
+      if (enlace.closest("#escuchar")) { pantalla.replaceChildren(marco(enlace.dataset)); avisar(true); return; }
       hueco.replaceChildren(marco(enlace.dataset));
       titulo.textContent = enlace.dataset.titulo;
       boton.textContent = "Cerrar";
       panel.hidden = false;
+      avisar(true);
     }
 
     /* Adelantos */
@@ -99,8 +102,8 @@
     }
     function adelanto(enlace) {
       if (sonando === enlace) { parar(); return; }
-      parar(); marcar(enlace);
-      if (!audio) { audio = new Audio(); audio.setAttribute("playsinline", ""); audio.addEventListener("ended", parar); }
+      parar(true); marcar(enlace);
+      if (!audio) { audio = new Audio(); audio.setAttribute("playsinline", ""); audio.addEventListener("ended", function () { parar(); }); }
       // Dentro del toque: desbloquea el elemento en iPhone mientras carga la pista.
       audio.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
       var p = audio.play(); if (p) p.catch(function () {});
@@ -108,6 +111,7 @@
       titulo.textContent = "Adelanto: " + enlace.dataset.titulo;
       boton.textContent = "Parar";
       panel.hidden = false;
+      avisar(true);
       pistas().then(function () {
         if (sonando !== enlace) return;
         audio.src = fuente(enlace.dataset.pista);
@@ -124,7 +128,9 @@
         e.preventDefault(); adelanto(enlace);
       });
     });
-    boton.addEventListener("click", parar);
+    boton.addEventListener("click", function () { parar(); });
+    document.addEventListener("beat:pide", function () { parar(); });
+    window.cargarPistas = pistas;
     if (!embeds) pistas();
   }
 
