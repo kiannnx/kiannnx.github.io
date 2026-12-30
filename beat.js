@@ -82,7 +82,7 @@
   /* Primer toque en cualquier parte. Si fue sobre una canción, suena la canción. */
   var gestos = ["click", "touchend", "keydown"];
   function primero(e) {
-    if (e.target.closest && e.target.closest("#beat, #beat-escuchar, .tema")) return;
+    if (e.target.closest && e.target.closest("#beat, #beat-escuchar, .tema, .inedito")) return;
     if (!quiere) return;
     if (!ctx) crear(); else actualizar();
     if (ctx.state === "running") soltar(); else ctx.resume().then(soltar, function () {});

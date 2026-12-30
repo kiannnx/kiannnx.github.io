@@ -25,6 +25,8 @@
 <script src="mundo.js" defer></script>
 <script src="app.js" defer></script>
 <script src="beat.js" defer></script>
+<script src="ineditos-onda.js" defer></script>
+<script src="ineditos.js" defer></script>
 <script src="3d.js" defer></script>
 </head>
 <body>
@@ -78,6 +80,7 @@
           <li><a class="tema" href="https://www.youtube.com/watch?v=WVwDuh6lrVM&amp;t=638s" data-video="WVwDuh6lrVM" data-inicio="638" data-pista="flashes" data-titulo="Flashes" data-portada="img/portada-trap-time.webp"><img src="img/portada-trap-time.webp" width="1000" height="1000" alt=""><span><strong>Flashes</strong><span>Con Mayro y BOGDAN, Trap Time, 2025</span></span><i class="play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></a></li>
         </ul>
         <p class="nota" id="aviso-musica"></p>
+        <a class="linea" href="#ineditos">Escuchar tres temas inéditos</a>
         <nav class="plataformas" aria-label="Escuchar en plataformas"><a href="https://open.spotify.com/artist/5KGoGiyVIeFmZ9TvVEf6nN">Spotify</a>
         <a href="https://music.apple.com/es/artist/kiann/1741552532">Apple Music</a>
         <a href="https://www.youtube.com/@Kiannmusic">YouTube</a></nav>
@@ -242,6 +245,34 @@
       <p>Gracias, Young.Dolla$ing.</p>
       <button class="panel" type="button" id="beat-escuchar"><span><svg viewBox="0 0 12 14" aria-hidden="true"><path class="no-suena" d="M0 0v14l12-7z"/><path class="si-suena" d="M0 0h4v14H0zM8 0h4v14H8z"/></svg><span class="no-suena">Escuchar el beat</span><span class="si-suena">Silenciar el beat</span></span></button>
     </div>
+  </section>
+
+  <section class="ineditos" id="ineditos" aria-labelledby="t-ineditos">
+    <h2 id="t-ineditos">Todavía no salieron</h2>
+    <p class="fuerte">Tres temas inéditos. Escuchá un adelanto de cada uno.</p>
+    <ul>
+      <li class="inedito" data-tema="prada">
+        <button class="inedito-boton" type="button" aria-label="Escuchar PRADA"><svg viewBox="0 0 12 14" aria-hidden="true"><path class="va" d="M0 0v14l12-7z"/><path class="alto" d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button>
+        <h3>PRADA</h3>
+        <span class="inedito-tiempo"></span>
+        <div class="inedito-onda"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="45" value="0" step="1" aria-label="Avanzar en PRADA"></div>
+        <a class="linea" href="mailto:lucianoagustinbengolea@gmail.com?subject=Quiero%20escuchar%20PRADA%20entera&amp;body=Hola%20Kiann%2C%20escuch%C3%A9%20el%20adelanto%20de%20PRADA%20en%20tu%20p%C3%A1gina%20y%20quiero%20escucharla%20entera.">Quiero escucharla entera</a>
+      </li>
+      <li class="inedito" data-tema="highway">
+        <button class="inedito-boton" type="button" aria-label="Escuchar HIGHWAY"><svg viewBox="0 0 12 14" aria-hidden="true"><path class="va" d="M0 0v14l12-7z"/><path class="alto" d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button>
+        <h3>HIGHWAY</h3>
+        <span class="inedito-tiempo"></span>
+        <div class="inedito-onda"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="45" value="0" step="1" aria-label="Avanzar en HIGHWAY"></div>
+        <a class="linea" href="mailto:lucianoagustinbengolea@gmail.com?subject=Quiero%20escuchar%20HIGHWAY%20entera&amp;body=Hola%20Kiann%2C%20escuch%C3%A9%20el%20adelanto%20de%20HIGHWAY%20en%20tu%20p%C3%A1gina%20y%20quiero%20escucharla%20entera.">Quiero escucharla entera</a>
+      </li>
+      <li class="inedito" data-tema="horny">
+        <button class="inedito-boton" type="button" aria-label="Escuchar HORNY"><svg viewBox="0 0 12 14" aria-hidden="true"><path class="va" d="M0 0v14l12-7z"/><path class="alto" d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button>
+        <h3>HORNY</h3>
+        <span class="inedito-tiempo"></span>
+        <div class="inedito-onda"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="45" value="0" step="1" aria-label="Avanzar en HORNY"></div>
+        <a class="linea" href="mailto:lucianoagustinbengolea@gmail.com?subject=Quiero%20escuchar%20HORNY%20entera&amp;body=Hola%20Kiann%2C%20escuch%C3%A9%20el%20adelanto%20de%20HORNY%20en%20tu%20p%C3%A1gina%20y%20quiero%20escucharla%20entera.">Quiero escucharla entera</a>
+      </li>
+    </ul>
   </section>
 
   <section class="disco" id="musica" aria-labelledby="t-disco">

@@ -169,6 +169,27 @@ html:not(.con-beat) .si-suena, .con-beat .no-suena { display: none; }
 .beat input { width: 88px; height: 48px; min-height: 0; margin: 0; padding: 0; border: 0; background: none; accent-color: #3d74ff; cursor: pointer; }
 .beat :focus-visible { outline: 3px solid #fff; outline-offset: -5px; }
 
+/* Temas inéditos: el fondo toma el color del tema que suena */
+.ineditos { padding: var(--aire) var(--m); background: #000; transition: background-color .7s; }
+.ineditos[data-suena="prada"] { background: #0a5a3c; }
+.ineditos[data-suena="highway"] { background: #b8400a; }
+.ineditos[data-suena="horny"] { background: #a30f3f; }
+.ineditos h2 { font-size: clamp(3.25rem, 9.5vw, 9.5rem); }
+.ineditos > p { margin-top: 20px; }
+.ineditos ul { display: grid; gap: clamp(56px, 7vw, 96px); margin: clamp(48px, 6vw, 88px) 0 0; padding: 0; list-style: none; }
+.inedito { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 12px clamp(16px, 2.4vw, 36px); }
+.inedito-boton { display: grid; place-items: center; width: clamp(64px, 8vw, 104px); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: #fff; cursor: pointer; }
+.inedito-boton svg { width: 32%; fill: #000; }
+.inedito-boton .va { transform: translateX(1px); }
+.inedito:not(.suena) .alto, .inedito.suena .va { display: none; }
+.inedito h3 { margin: 0; font: 400 clamp(3rem, 11vw, 9rem)/1.05 var(--cartel); }
+.inedito-tiempo { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.inedito-onda { position: relative; grid-column: 1 / -1; height: clamp(88px, 11vw, 150px); }
+.inedito-onda canvas { display: block; width: 100%; height: 100%; }
+.inedito-onda input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; border: 0; opacity: 0; cursor: pointer; touch-action: pan-y; }
+.inedito-onda:focus-within:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 6px; }
+.inedito .linea { grid-column: 1 / -1; justify-self: start; }
+
 /* Discografía */
 .disco { padding-block: var(--aire) clamp(48px, 6vw, 88px); background: #000; }
 .disco-cabeza { padding-inline: var(--m); }
@@ -408,7 +429,7 @@ button.panel[aria-disabled="true"] { opacity: .75; cursor: progress; }
   @supports (animation-timeline: view()) {
     .progreso { animation: avanzar linear both; animation-timeline: scroll(root); }
     .portada h1 { animation: alejarse linear both; animation-timeline: scroll(root); animation-range: 0 90svh; }
-    .escuchar h2, .sobre h2, .simulador h2, .apostar h2, .beat20 h2, .disco h2, .contacto h2 { animation: telon linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+    .escuchar h2, .sobre h2, .simulador h2, .apostar h2, .beat20 h2, .ineditos h2, .disco h2, .contacto h2 { animation: telon linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
     .temas li, .sobre-texto > p, .sobre dl div, .versus tbody tr, .apostar dl div, .busco > div { animation: surgir linear both; animation-timeline: view(); animation-range: entry 0% cover 20%; }
     .sobre-foto img, .apostar > img { animation: foto linear both; animation-timeline: view(); animation-range: entry 0% cover 60%; }
     .tira { perspective-origin: 50% 50%; }
