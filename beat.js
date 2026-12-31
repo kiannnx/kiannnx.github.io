@@ -1,10 +1,14 @@
-/* El beat de fondo, en bucle. Los navegadores no dejan sonar nada hasta el primer toque: ahí entra, bajito.
-   Se calla solo cuando suena una canción o se cambia de pestaña. DURA sale de herramientas/beat.py. */
+/* La música de la página, en bucle. De fondo suena "Facecard" desde 0:25; mientras se ve "Hecho en 20 minutos" entra el beat de Young.Dolla$ing, y al salir la canción sigue donde quedó.
+   Los navegadores no dejan sonar nada hasta el primer toque: ahí entra, bajito. Se calla sola cuando suena otra cosa o se cambia de pestaña.
+   entra y dura salen de herramientas/fondo.py y herramientas/beat.py. */
 (function () {
   "use strict";
-  var DURA = 52.2449, MARGEN = .1;
+  var MARGEN = .1, BUCLES = {
+    fondo: { entra: 0.7339, dura: 117.4468, alto: 1, en: .1 },
+    beat: { entra: 0, dura: 52.2449, alto: .8, en: 11.53, siempre: 11.53 } // entra siempre un compás antes del golpe
+  };
   var $ = function (s) { return document.querySelector(s); };
-  var Contexto = window.AudioContext || window.webkitAudioContext;
+  var Contexto = window.AudioContext || window.webkitAudioContext, raiz = document.documentElement;
   var panel = $("#beat"), boton = $("#beat-boton"), volumen = $("#beat-volumen"), seccion = $("#hecho-en-20"), onda = $("#beat-onda");
   if (!Contexto || !panel) return;
 
@@ -12,21 +16,42 @@
   function guardar(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
   var previo = parseFloat(leer("beat-volumen"));
   var quiere = leer("beat") !== "no", nivel = previo > 0 && previo <= 1 ? previo : .4;
-  var cancion = false, ctx = null, ganancia = null, oido = null, fuente = null, carga = null, suena = false, pausa = 0;
+  var cancion = false, enBeat = false, ctx = null, ganancia = null, oido = null, suena = false, pausa = 0;
 
-  function datos() {
-    if (document.documentElement.dataset.embeds === "off") {
-      return window.cargarPistas().then(function () {
-        var bin = atob(window.PISTAS.beat), n = bin.length, b = new Uint8Array(n);
-        while (n--) b[n] = bin.charCodeAt(n);
-        return b.buffer;
-      });
+  function bajar(k) {
+    var b = BUCLES[k];
+    if (!b.carga) {
+      b.carga = raiz.dataset.embeds === "off"
+        ? window.incluido(k).then(function (bytes) { return bytes.buffer; })
+        : fetch("audio/" + k + ".mp3").then(function (r) { if (!r.ok) throw new Error(k + " " + r.status); return r.arrayBuffer(); });
+      b.carga.catch(function () { b.carga = null; });
     }
-    return fetch("audio/beat.mp3").then(function (r) { if (!r.ok) throw new Error("beat " + r.status); return r.arrayBuffer(); });
+    return b.carga;
   }
-  function bajar() {
-    if (!carga) { carga = datos(); carga.catch(function () { carga = null; }); }
-    return carga;
+  function preparar(k) {
+    var b = BUCLES[k];
+    if (!ctx || b.audio || b.armando) return;
+    b.armando = true;
+    bajar(k).then(function (datos) {
+      return new Promise(function (ok, mal) { ctx.decodeAudioData(datos, ok, mal); });
+    }).then(function (audio) { b.audio = audio; b.carga = null; }, function (e) { b.falla = true; console.error(e); })
+      .then(function () { b.armando = false; actualizar(); });
+  }
+  function encender(b) {
+    if (b.fuente) return;
+    var t = ctx.currentTime;
+    b.canal = ctx.createGain(); b.canal.gain.value = 0; b.canal.connect(oido);
+    b.fuente = ctx.createBufferSource(); b.fuente.buffer = b.audio; b.fuente.loop = true;
+    b.fuente.loopStart = MARGEN + b.entra; b.fuente.loopEnd = MARGEN + b.entra + b.dura;
+    b.fuente.connect(b.canal); b.fuente.start(0, b.en); b.desde = t;
+    b.canal.gain.setTargetAtTime(b.alto, t, .3);
+  }
+  function apagar(b) {
+    if (!b.fuente) return;
+    var t = ctx.currentTime, ini = MARGEN + b.entra, va = b.en + t - b.desde;
+    b.en = b.siempre || (va < ini + b.dura ? va : ini + (va - ini) % b.dura);
+    b.canal.gain.cancelScheduledValues(t); b.canal.gain.setTargetAtTime(0, t, .22);
+    b.fuente.stop(t + 1.5); b.fuente = null;
   }
   function crear() {
     ctx = new Contexto();
@@ -34,35 +59,37 @@
     oido = ctx.createAnalyser(); oido.fftSize = 4096; oido.smoothingTimeConstant = .55; oido.minDecibels = -95; oido.maxDecibels = -8;
     oido.connect(ganancia); ganancia.connect(ctx.destination);
     ctx.onstatechange = actualizar;
-    bajar().then(function (b) {
-      return new Promise(function (ok, mal) { ctx.decodeAudioData(b, ok, mal); });
-    }).then(function (audio) {
-      fuente = ctx.createBufferSource(); fuente.buffer = audio; fuente.loop = true;
-      fuente.loopStart = MARGEN; fuente.loopEnd = MARGEN + DURA;
-      fuente.connect(oido); fuente.start(0, MARGEN);
-      actualizar();
-    }).catch(function (e) { console.error(e); panel.hidden = true; });
+  }
+  /* Cuál toca ahora. Mientras una no está lista, sigue la que ya sonaba. */
+  function turno() {
+    var k = enBeat && !BUCLES.beat.falla ? "beat" : "fondo", otra = k === "beat" ? "fondo" : "beat";
+    if (BUCLES[k].audio) return k;
+    if (!BUCLES[k].falla) preparar(k);
+    return BUCLES[otra].fuente ? otra : null;
   }
   function actualizar() {
-    var debe = quiere && !cancion && !document.hidden;
+    var debe = quiere && !cancion && !document.hidden, k = null;
     clearTimeout(pausa);
     if (ctx) {
       var t = ctx.currentTime, g = ganancia.gain;
+      if (debe) k = turno();
+      if (k) { apagar(BUCLES[k === "beat" ? "fondo" : "beat"]); encender(BUCLES[k]); }
       g.cancelScheduledValues(t); g.setTargetAtTime(debe ? nivel * nivel : 0, t, debe ? .35 : .08);
       if (debe) { if (ctx.state !== "running") { var p = ctx.resume(); if (p) p.catch(function () {}); } }
       else if (ctx.state === "running") pausa = setTimeout(function () { ctx.suspend(); }, 450);
     }
-    var ahora = !!(debe && fuente && ctx.state === "running");
-    suena = ahora;
-    boton.setAttribute("aria-pressed", String(ahora));
-    boton.setAttribute("aria-label", ahora ? "Silenciar el beat" : "Activar el beat");
-    document.documentElement.classList.toggle("con-beat", ahora);
+    suena = !!(k && ctx.state === "running");
+    boton.setAttribute("aria-pressed", String(suena));
+    boton.setAttribute("aria-label", suena ? "Silenciar la música" : "Activar la música");
+    raiz.classList.toggle("con-musica", suena);
+    raiz.classList.toggle("con-beat", suena && k === "beat");
     volumen.value = Math.round(nivel * 100);
     dibujar();
   }
 
   function activar() {
     quiere = true; guardar("beat", "si");
+    BUCLES.fondo.falla = BUCLES.beat.falla = false; // si antes no cargó, vuelve a intentar
     if (cancion) document.dispatchEvent(new Event("beat:pide")); // corta la canción: nunca suenan dos cosas
     if (!ctx) crear();
     actualizar();
@@ -79,9 +106,15 @@
   document.addEventListener("cancion", function (e) { cancion = e.detail; panel.classList.toggle("tapado", !$("#sonido").hidden); actualizar(); });
   document.addEventListener("visibilitychange", actualizar);
 
-  /* Cuánto suena el beat ahora, de 0 a 1: mueve las agujas de los vúmetros. */
+  /* El beat entra cuando su sección llega al medio de la pantalla, y se baja un poco antes. */
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { enBeat = e[e.length - 1].isIntersecting; actualizar(); }, { rootMargin: "-45% 0px" }).observe(seccion);
+    new IntersectionObserver(function (e) { if (e[e.length - 1].isIntersecting && quiere) preparar("beat"); }, { rootMargin: "120% 0px" }).observe(seccion);
+  }
+
+  /* Cuánto suena la música de fondo ahora, de 0 a 1: mueve las agujas de los vúmetros. */
   var muestra = null;
-  window.nivelBeat = function () {
+  window.nivelFondo = function () {
     if (!suena || !oido) return 0;
     if (!muestra) muestra = new Float32Array(1024);
     oido.getFloatTimeDomainData(muestra);
@@ -92,9 +125,10 @@
   /* Primer toque en cualquier parte. Si fue sobre una canción, suena la canción. */
   var gestos = ["click", "touchend", "keydown"];
   function primero(e) {
-    if (e.target.closest && e.target.closest("#beat, #beat-escuchar, .tema, .inedito, #ver-video, #video-cuadro")) return;
+    if (e.target.closest && e.target.closest("#beat, #beat-escuchar, .tema, #demos, #mini, #ver-video, #video-cuadro")) return;
     if (!quiere) return;
-    if (!ctx) crear(); else actualizar();
+    if (!ctx) crear();
+    actualizar();
     if (ctx.state === "running") soltar(); else ctx.resume().then(soltar, function () {});
   }
   function soltar() { gestos.forEach(function (g) { document.removeEventListener(g, primero); }); }
@@ -189,6 +223,6 @@
   actualizar();
   // Se baja con la página ya cargada, para que entre al instante con el primer toque.
   addEventListener("load", function () {
-    if (quiere && !(navigator.connection && navigator.connection.saveData)) bajar().catch(function () {});
+    if (quiere && !(navigator.connection && navigator.connection.saveData)) bajar("fondo").catch(function () {});
   });
 })();

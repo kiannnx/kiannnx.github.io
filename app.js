@@ -3,6 +3,22 @@
   var CONFIG = window.CONFIG || {};
   var $ = function (s, r) { return (r || document).querySelector(s); };
 
+  /* El artifact no puede pedir archivos de sonido sueltos: cada uno viaja en base64 dentro de un script (herramientas/incluido.py). */
+  var cargas = {};
+  window.incluido = function (k) {
+    if (!cargas[k]) cargas[k] = new Promise(function (ok, mal) {
+      var s = document.createElement("script"); s.src = "incluido/" + k + ".js";
+      s.onerror = function () { delete cargas[k]; s.remove(); mal(new Error("No cargó " + k)); };
+      s.onload = function () {
+        var bin = atob(window.INCLUIDO[k]), n = bin.length, b = new Uint8Array(n);
+        while (n--) b[n] = bin.charCodeAt(n);
+        delete window.INCLUIDO[k]; delete cargas[k]; s.remove(); ok(b);
+      };
+      document.head.append(s);
+    });
+    return cargas[k];
+  };
+
   /* Saludo personalizado en la portada: ?para=Nombre */
   function personalizar() {
     var bruto = new URLSearchParams(location.search).get("para");
@@ -44,7 +60,7 @@
   function musica() {
     var embeds = document.documentElement.dataset.embeds !== "off";
     var pantalla = $("#pantalla"), caratula = $("#caratula"), panel = $("#sonido"), hueco = $("#sonido-video"), titulo = $("#sonido-titulo"), boton = $("#sonido-boton");
-    var temas = Array.from(document.querySelectorAll(".tema")), audio = null, sonando = null, urls = {}, carga = null;
+    var temas = Array.from(document.querySelectorAll(".tema")), audio = null, sonando = null, urls = {};
 
     $("#aviso-musica").textContent = embeds
       ? "Canciones completas, desde YouTube."
@@ -82,28 +98,10 @@
     }
 
     /* Adelantos */
-    function pistas() {
-      if (!carga) carga = new Promise(function (listo) {
-        var s = document.createElement("script");
-        s.src = "audio/pistas.js"; s.onload = s.onerror = function () { listo(); };
-        document.head.append(s);
-      });
-      return carga;
-    }
-    function fuente(id) {
-      var b64 = (window.PISTAS || {})[id];
-      if (!b64) return "audio/" + id + ".mp3";
-      if (!urls[id]) {
-        var bin = atob(b64), n = bin.length, bytes = new Uint8Array(n);
-        while (n--) bytes[n] = bin.charCodeAt(n);
-        urls[id] = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
-      }
-      return urls[id];
-    }
     function adelanto(enlace) {
       if (sonando === enlace) { parar(); return; }
       parar(true); marcar(enlace);
-      if (!audio) { audio = new Audio(); audio.setAttribute("playsinline", ""); audio.addEventListener("ended", function () { parar(); }); }
+      if (!audio) { audio = new Audio(); audio.setAttribute("playsinline", ""); audio.addEventListener("ended", function () { if (audio.src.indexOf("blob:") === 0) parar(); }); } // el final de la pista muda no cuenta
       // Dentro del toque: desbloquea el elemento en iPhone mientras carga la pista.
       audio.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
       var p = audio.play(); if (p) p.catch(function () {});
@@ -112,11 +110,12 @@
       boton.textContent = "Parar";
       panel.hidden = false;
       avisar(true);
-      pistas().then(function () {
+      var pista = enlace.dataset.pista;
+      (urls[pista] ? Promise.resolve() : window.incluido(pista).then(function (bytes) { urls[pista] = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" })); })).then(function () {
         if (sonando !== enlace) return;
-        audio.src = fuente(enlace.dataset.pista);
+        audio.src = urls[pista];
         var q = audio.play(); if (q) q.catch(function () { if (sonando === enlace) parar(); });
-      });
+      }, function () { if (sonando === enlace) parar(); });
     }
 
     temas.forEach(function (enlace) {
@@ -130,8 +129,6 @@
     });
     boton.addEventListener("click", function () { parar(); });
     document.addEventListener("beat:pide", function () { parar(); });
-    window.cargarPistas = pistas;
-    if (!embeds) pistas();
   }
 
   /* Guardar el contacto y compartir la página. */
@@ -147,13 +144,13 @@
     });
   }
 
-  /* Los vúmetros de "Una mesa y un micro" marcan el nivel del beat. En silencio, la aguja descansa a la izquierda. */
+  /* Los vúmetros de "Una mesa y un micro" marcan el nivel de lo que suena. En silencio, la aguja descansa a la izquierda. */
   function vumetros() {
     var agujas = Array.from(document.querySelectorAll("[data-aguja]")).map(function (g) { return { g: g, d: g.dataset.aguja.split(" ").map(Number) }; });
     if (!agujas.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     var seVe = false, pedido = 0, v = 0, antes = 0;
     function cuadro(t) {
-      var dt = Math.min(.05, (t - antes) / 1000), meta = window.nivelBeat ? window.nivelBeat() : 0;
+      var dt = Math.min(.05, (t - antes) / 1000), meta = Math.max(window.nivelFondo ? window.nivelFondo() : 0, window.nivelDemo ? window.nivelDemo() : 0);
       antes = t;
       v += (meta - v) * (1 - Math.exp(-dt * (meta > v ? 24 : 6)));
       agujas.forEach(function (a) { a.g.setAttribute("transform", "rotate(" + (a.d[2] + (a.d[3] - a.d[2]) * v).toFixed(2) + " " + a.d[0] + " " + a.d[1] + ")"); });

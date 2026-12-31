@@ -27,8 +27,8 @@
 <script src="mundo.js" defer></script>
 <script src="app.js" defer></script>
 <script src="beat.js" defer></script>
-<script src="ineditos-onda.js" defer></script>
-<script src="ineditos.js" defer></script>
+<script src="demos-onda.js" defer></script>
+<script src="demos.js" defer></script>
 <script src="presentacion.js" defer></script>
 <script src="3d.js" defer></script>
 </head>
@@ -84,7 +84,7 @@
           <li><a class="tema" href="https://www.youtube.com/watch?v=WVwDuh6lrVM&amp;t=638s" data-video="WVwDuh6lrVM" data-inicio="638" data-pista="flashes" data-titulo="Flashes" data-portada="img/portada-trap-time.webp"><img src="img/portada-trap-time.webp" width="1000" height="1000" alt=""><span><strong>Flashes</strong><span>Con Mayro y BOGDAN, Trap Time, 2025</span></span><i class="play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></a></li>
         </ul>
         <p class="nota" id="aviso-musica"></p>
-        <a class="linea" href="#ineditos">Escuchar tres temas inéditos</a>
+        <a class="linea" href="#ineditos">Escuchar siete demos inéditas</a>
         <nav class="plataformas" aria-label="Plataformas y redes"><a href="https://open.spotify.com/artist/5KGoGiyVIeFmZ9TvVEf6nN">Spotify</a>
         <a href="https://music.apple.com/es/artist/kiann/1741552532">Apple Music</a>
         <a href="https://www.youtube.com/@Kiannmusic">YouTube</a>
@@ -269,7 +269,7 @@
     <h2 id="t-beat">Hecho en 20 minutos</h2>
     <div class="beat20-hueco"></div>
     <div class="beat20-texto">
-      <p class="fuerte"><span class="si-suena">De hecho, el beat que está sonando ahora mismo</span><span class="no-suena">De hecho, el beat de esta página</span> nació en 20 minutos, exclusivamente para este portafolio.</p>
+      <p class="fuerte"><span class="si-suena">De hecho, el beat que está sonando ahora mismo</span><span class="no-suena">De hecho, este beat</span> nació en 20 minutos, exclusivamente para este portafolio.</p>
       <p>Gracias, Young.Dolla$ing.</p>
       <button class="panel" type="button" id="beat-escuchar"><span><svg viewBox="0 0 12 14" aria-hidden="true"><path class="no-suena" d="M0 0v14l12-7z"/><path class="si-suena" d="M0 0h4v14H0zM8 0h4v14H8z"/></svg><span class="no-suena">Escuchar el beat</span><span class="si-suena">Silenciar el beat</span></span></button>
     </div>
@@ -279,33 +279,24 @@
     <div class="ineditos-cabeza">
       <div>
         <h2 id="t-ineditos">Todavía no salieron</h2>
-        <p class="fuerte">Tres temas inéditos. Escuchá un adelanto de cada uno.</p>
+        <p class="fuerte">Siete demos inéditas, enteras. Poné una y seguí bajando: no se corta.</p>
       </div>
       <img src="img/demos.webp" width="1440" height="1080" loading="lazy" alt="Una carpeta llena de demos en la pantalla de una computadora. Solo se leen los archivos que llevan el nombre de Kiann">
     </div>
-    <ul>
-      <li class="inedito" data-tema="prada">
-        <button class="inedito-boton" type="button" aria-label="Escuchar PRADA"><svg viewBox="0 0 12 14" aria-hidden="true"><path class="va" d="M0 0v14l12-7z"/><path class="alto" d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button>
-        <h3>PRADA</h3>
-        <span class="inedito-tiempo"></span>
-        <div class="inedito-onda"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="45" value="0" step="1" aria-label="Avanzar en PRADA"></div>
-        <a class="linea" href="mailto:lucianoagustinbengolea@gmail.com?subject=Quiero%20escuchar%20PRADA%20entera&amp;body=Hola%20Kiann%2C%20escuch%C3%A9%20el%20adelanto%20de%20PRADA%20en%20tu%20p%C3%A1gina%20y%20quiero%20escucharla%20entera.">Quiero escucharla entera</a>
-      </li>
-      <li class="inedito" data-tema="highway">
-        <button class="inedito-boton" type="button" aria-label="Escuchar HIGHWAY"><svg viewBox="0 0 12 14" aria-hidden="true"><path class="va" d="M0 0v14l12-7z"/><path class="alto" d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button>
-        <h3>HIGHWAY</h3>
-        <span class="inedito-tiempo"></span>
-        <div class="inedito-onda"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="45" value="0" step="1" aria-label="Avanzar en HIGHWAY"></div>
-        <a class="linea" href="mailto:lucianoagustinbengolea@gmail.com?subject=Quiero%20escuchar%20HIGHWAY%20entera&amp;body=Hola%20Kiann%2C%20escuch%C3%A9%20el%20adelanto%20de%20HIGHWAY%20en%20tu%20p%C3%A1gina%20y%20quiero%20escucharla%20entera.">Quiero escucharla entera</a>
-      </li>
-      <li class="inedito" data-tema="horny">
-        <button class="inedito-boton" type="button" aria-label="Escuchar HORNY"><svg viewBox="0 0 12 14" aria-hidden="true"><path class="va" d="M0 0v14l12-7z"/><path class="alto" d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button>
-        <h3>HORNY</h3>
-        <span class="inedito-tiempo"></span>
-        <div class="inedito-onda"><canvas aria-hidden="true"></canvas><input type="range" min="0" max="45" value="0" step="1" aria-label="Avanzar en HORNY"></div>
-        <a class="linea" href="mailto:lucianoagustinbengolea@gmail.com?subject=Quiero%20escuchar%20HORNY%20entera&amp;body=Hola%20Kiann%2C%20escuch%C3%A9%20el%20adelanto%20de%20HORNY%20en%20tu%20p%C3%A1gina%20y%20quiero%20escucharla%20entera.">Quiero escucharla entera</a>
-      </li>
-    </ul>
+    <ol class="demos" id="demos">
+      <li class="demo" data-demo="prada" style="--c:#0a5a3c"><h3>PRADA</h3></li>
+      <li class="demo" data-demo="highway" style="--c:#b8400a"><h3>HIGHWAY</h3></li>
+      <li class="demo" data-demo="horny" style="--c:#a30f3f"><h3>HORNY</h3></li>
+      <li class="demo" data-demo="valero" style="--c:#0c5266"><h3>VALERO</h3></li>
+      <li class="demo" data-demo="blunt" style="--c:#4b5212"><h3>BLUNT</h3></li>
+      <li class="demo" data-demo="introvertida-extrovertida" style="--c:#5b2a9d"><h3>INTROVERTIDA-EXTROVERTIDA</h3></li>
+      <li class="demo" data-demo="pasatiempo" data-desde="99.05" data-canto="100" style="--c:#1d3fb0"><h3>PASATIEMPO</h3></li>
+    </ol>
+    <div class="mesa" id="mesa" hidden>
+      <div class="mesa-onda" id="mesa-onda"><canvas aria-hidden="true"></canvas><input type="range" id="mesa-barra" min="0" max="100" value="0" step="5"></div>
+      <div class="mesa-tiempos"><span id="mesa-va"></span><button type="button" id="mesa-marca" hidden></button><span id="mesa-total"></span></div>
+      <div class="mesa-pie"><a class="linea" id="mesa-mail" hidden>Escribirme por este tema</a><button class="linea" type="button" id="mesa-principio" hidden>Desde el principio</button><span id="mesa-aviso" role="status"></span></div>
+    </div>
   </section>
 
   <section class="disco" id="musica" aria-labelledby="t-disco">
@@ -418,9 +409,19 @@
   </nav>
 </footer>
 
-<aside class="beat" id="beat" aria-label="Beat de fondo" hidden>
-  <button type="button" id="beat-boton" aria-pressed="false" aria-label="Activar el beat"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="altavoz" d="M3 9v6h4l6 5V4L7 9z"/><path class="ondas" d="M16 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="cruz" d="m16.5 9 5 6m0-6-5 6"/></svg></button>
-  <input type="range" id="beat-volumen" min="0" max="100" step="5" value="40" aria-label="Volumen del beat">
+<aside class="beat" id="beat" aria-label="Música de fondo" hidden>
+  <button type="button" id="beat-boton" aria-pressed="false" aria-label="Activar la música"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="altavoz" d="M3 9v6h4l6 5V4L7 9z"/><path class="ondas" d="M16 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="cruz" d="m16.5 9 5 6m0-6-5 6"/></svg></button>
+  <input type="range" id="beat-volumen" min="0" max="100" step="5" value="40" aria-label="Volumen de la música de fondo">
+</aside>
+
+<aside class="mini" id="mini" aria-label="Demo que está sonando" hidden>
+  <div class="mini-avance" id="mini-avance" aria-hidden="true"><i></i></div>
+  <a class="mini-ir" href="#ineditos"><strong id="mini-nombre"></strong><span id="mini-tiempo"></span></a>
+  <div class="mini-onda" id="mini-onda" aria-hidden="true"><canvas></canvas></div>
+  <button type="button" id="mini-anterior" aria-label="Demo anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+  <button type="button" id="mini-play" aria-label="Pausar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="va" d="M6 3v18l15-9z"/><path class="alto" d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
+  <button type="button" id="mini-siguiente" aria-label="Demo siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h3v14h-3zM4 5v14l11-7z"/></svg></button>
+  <button type="button" id="mini-cerrar" aria-label="Cerrar el reproductor"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="trazo" d="m5 5 14 14M19 5 5 19"/></svg></button>
 </aside>
 
 <aside class="sonido" id="sonido" aria-label="Música" hidden>
