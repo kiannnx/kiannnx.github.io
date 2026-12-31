@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icono.png">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Kiann","description":"Artista y compositor de trap y urbano. De Mendoza, Argentina. En Marbella, España.","url":"https://kiannnx.github.io/","image":"https://kiannnx.github.io/img/og.jpg","genre":["Trap","Urbano"],"sameAs":["https://www.instagram.com/bengoleaa_/","https://open.spotify.com/artist/5KGoGiyVIeFmZ9TvVEf6nN","https://www.youtube.com/@Kiannmusic","https://music.apple.com/es/artist/kiann/1741552532","https://twitter.com/itskiannn_"],"album":[{"@type":"MusicAlbum","name":"Trap Time","datePublished":"2025","url":"https://open.spotify.com/album/3u8ktYVbwhVg2sBSnAQAF3"},{"@type":"MusicAlbum","name":"Perdón mamá, voy a ser artista","datePublished":"2025-04-19","url":"https://open.spotify.com/album/7nfDadwnzWiWO3dVJSSCqK"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Kiann: Me falta un escenario","description":"La historia de Kiann en un minuto, contada como una carta a su mamá.","thumbnailUrl":"https://kiannnx.github.io/img/foco.webp","uploadDate":"2026-12-31T17:00:00+01:00","duration":"PT1M5S","contentUrl":"https://kiannnx.github.io/video/presentacion-1080.mp4","inLanguage":"es"}</script>
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="config.js" defer></script>
@@ -28,6 +29,7 @@
 <script src="beat.js" defer></script>
 <script src="ineditos-onda.js" defer></script>
 <script src="ineditos.js" defer></script>
+<script src="presentacion.js" defer></script>
 <script src="3d.js" defer></script>
 </head>
 <body>
@@ -108,7 +110,13 @@
   </section>
 
   <section class="sobre" id="sobre-mi" aria-labelledby="t-sobre">
-    <div class="sobre-foto"><img src="img/trap-time.webp" width="1546" height="1300" loading="lazy" alt="Retrato de Kiann en blanco y negro, de perfil, con lentes negros y campera inflable"></div>
+    <div class="sobre-foto">
+      <div class="gran-via">
+        <img class="gv-calle" src="img/gran-via-calle.webp" width="1134" height="1512" loading="lazy" alt="">
+        <img class="gv-arco" src="img/gran-via-arco.webp" width="736" height="606" loading="lazy" alt="">
+        <img class="gv-kiann" src="img/gran-via-kiann.webp" width="340" height="1004" loading="lazy" alt="Kiann de pie y con la cabeza baja, de noche, en la entrada del metro Gran Vía de Madrid">
+      </div>
+    </div>
     <div class="sobre-texto">
       <h2 id="t-sobre">Sobre mí</h2>
       <p class="fuerte">Escribo, compongo, mezclo, masterizo y diseño mi propia música. Siempre estoy creando y explorando.</p>
@@ -122,6 +130,20 @@
         <div><dt>Equipo</dt><dd>Young.Dolla$ing, productor y mi mano derecha, y una red de beatmakers y productores jóvenes. Nos llamamos SixtyRecords: es el nombre simbólico del equipo, no un sello ni una empresa.</dd></div>
       </dl>
     </div>
+  </section>
+
+  <section class="estudio" id="estudio" aria-labelledby="t-estudio">
+    <div class="estudio-foto">
+      <img src="img/mesa.webp" width="1886" height="1200" loading="lazy" alt="Un escritorio de noche, con una lámpara naranja, una notebook, un cuaderno y un micrófono con filtro frente a la ventana">
+      <h2 id="t-estudio">Una mesa y un micro</h2>
+    </div>
+    <ul class="oficios">
+      <li style="--i:0"><img src="img/hago-escribo.webp" width="800" height="1100" loading="lazy" alt="Un cuaderno de espiral al lado de la notebook"><h3>Escribo</h3></li>
+      <li style="--i:1"><img src="img/hago-compongo.webp" width="800" height="1100" loading="lazy" alt="Una sesión abierta en FL Studio, con las pistas del beat y los arreglos"><h3>Compongo</h3></li>
+      <li style="--i:2"><svg viewBox="0 0 800 1100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un compresor CLA-76 con el vúmetro en marcha"><defs><clipPath id="tapa-1"><path d="M0 0h800v633H0z"/></clipPath></defs><image href="img/hago-mezclo.webp" width="800" height="1100"/><g clip-path="url(#tapa-1)"><g data-aguja="404.2 755.6 -40 16" transform="rotate(-40 404.2 755.6)"><path d="M408 759V481" stroke="#000" stroke-opacity=".22" stroke-width="5"/><path d="M404.2 756V477" stroke="#a3302b" stroke-width="5" stroke-linecap="round"/></g></g></svg><h3>Mezclo</h3></li>
+      <li style="--i:3"><svg viewBox="0 0 800 1100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un vúmetro de aguja en la cadena de masterización"><defs><clipPath id="tapa-2"><path d="M0 0h800v595L0 660z"/></clipPath></defs><image href="img/hago-masterizo.webp" width="800" height="1100"/><g clip-path="url(#tapa-2)"><g data-aguja="391.3 680.3 -48 15" transform="rotate(-48 391.3 680.3)"><path d="M394.5 683V462" stroke="#000" stroke-opacity=".2" stroke-width="4"/><path d="M391.3 680V458" stroke="#201c1a" stroke-width="4" stroke-linecap="round"/></g></g></svg><h3>Masterizo</h3></li>
+      <li style="--i:4"><svg viewBox="0 0 800 1100" preserveAspectRatio="xMidYMid slice" role="img" aria-label="La portada de Sin dormir, con la figura seleccionada como en un programa de diseño"><image href="img/hago-diseno.webp" width="800" height="1100"/><g class="seleccion" fill="#fff" stroke="#3d74ff" stroke-width="3"><path d="M236 226h356v470H236z" fill="none" stroke="#fff"/><path d="M228 218h16v16h-16zM406 218h16v16h-16zM584 218h16v16h-16zM228 453h16v16h-16zM584 453h16v16h-16zM228 688h16v16h-16zM406 688h16v16h-16zM584 688h16v16h-16z"/></g></svg><h3>Diseño</h3></li>
+    </ul>
   </section>
 
   <section class="cap origen mundo" id="origen" data-mundo="origen" aria-labelledby="t-origen">
@@ -254,8 +276,13 @@
   </section>
 
   <section class="ineditos" id="ineditos" aria-labelledby="t-ineditos">
-    <h2 id="t-ineditos">Todavía no salieron</h2>
-    <p class="fuerte">Tres temas inéditos. Escuchá un adelanto de cada uno.</p>
+    <div class="ineditos-cabeza">
+      <div>
+        <h2 id="t-ineditos">Todavía no salieron</h2>
+        <p class="fuerte">Tres temas inéditos. Escuchá un adelanto de cada uno.</p>
+      </div>
+      <img src="img/demos.webp" width="1440" height="1080" loading="lazy" alt="Una carpeta llena de demos en la pantalla de una computadora. Solo se leen los archivos que llevan el nombre de Kiann">
+    </div>
     <ul>
       <li class="inedito" data-tema="prada">
         <button class="inedito-boton" type="button" aria-label="Escuchar PRADA"><svg viewBox="0 0 12 14" aria-hidden="true"><path class="va" d="M0 0v14l12-7z"/><path class="alto" d="M0 0h4v14H0zM8 0h4v14H8z"/></svg></button>
@@ -291,6 +318,32 @@
       <li><a href="https://open.spotify.com/album/63Dd09R8hjWQeKenG6sKig"><img src="img/portada-hottoy.webp" width="1000" height="1000" loading="lazy" alt=""><strong>Hottoy</strong><span>Con Young.Dolla$ing, 2025</span><span>Spotify</span></a></li>
       <li><a href="https://open.spotify.com/album/5EUefR5CmOudvKHDAetQMy"><img src="img/portada-gracie-bon.webp" width="1000" height="1000" loading="lazy" alt=""><strong>Gracie Bon</strong><span>Con Young.Dolla$ing y Iannmadethis, 2025</span><span>Spotify</span></a></li>
     </ul>
+  </section>
+
+  <section class="presentacion" id="presentacion" aria-labelledby="t-presentacion">
+    <div class="presentacion-cuadro" id="video-cuadro">
+      <picture>
+        <source media="(max-width: 799px), (max-aspect-ratio: 1/1)" srcset="img/foco-alto.webp" width="864" height="1080">
+        <img src="img/foco.webp" width="1920" height="1080" loading="lazy" alt="Un micrófono solo, a oscuras, debajo de un foco">
+      </picture>
+    </div>
+    <div class="presentacion-texto">
+      <h2 id="t-presentacion">Me falta un&nbsp;escenario</h2>
+      <p class="fuerte">Mi historia en un minuto, contada como una carta a mi mamá.</p>
+      <a class="panel" id="ver-video" href="video/presentacion-720.mp4"><span><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg>Ver el video <span class="dur">1:05</span></span></a>
+      <p id="video-aviso" role="status"></p>
+    </div>
+    <details class="carta">
+      <summary>Leer el texto del video</summary>
+      <p>Marbella, 31 de diciembre de 2026.</p>
+      <p>Perdón, mamá.</p>
+      <p>En 2022 me fui solo de Mendoza. Los dejé a todos por la música. Trabajo en una cocina. Cuando salgo, soy Kiann.</p>
+      <p>Este es mi otro turno. Hago trap, y casi todo lo hago yo. Escribo, compongo, mezclo, masterizo, diseño.</p>
+      <p>Este soy yo. Este EP lo hice en cuatro días. El estudio es una mesa y un micro. A veces, una mesa de billar. Con Young.Dolla$ing hice nueve temas más.</p>
+      <p>74.183 reproducciones en Spotify y YouTube. 0 videoclips. 0 euros en publicidad. Sin sello. Sin pedir permiso. Solo perdón.</p>
+      <p>Cuatro años y medio lejos de casa. Tengo temas que nadie escuchó. Me falta un escenario.</p>
+      <p>Perdón, mamá. Ya soy artista.</p>
+    </details>
   </section>
 
   <section class="contacto" id="contacto" aria-labelledby="t-contacto">

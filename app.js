@@ -147,6 +147,21 @@
     });
   }
 
+  /* Los vúmetros de "Una mesa y un micro" marcan el nivel del beat. En silencio, la aguja descansa a la izquierda. */
+  function vumetros() {
+    var agujas = Array.from(document.querySelectorAll("[data-aguja]")).map(function (g) { return { g: g, d: g.dataset.aguja.split(" ").map(Number) }; });
+    if (!agujas.length || !("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var seVe = false, pedido = 0, v = 0, antes = 0;
+    function cuadro(t) {
+      var dt = Math.min(.05, (t - antes) / 1000), meta = window.nivelBeat ? window.nivelBeat() : 0;
+      antes = t;
+      v += (meta - v) * (1 - Math.exp(-dt * (meta > v ? 24 : 6)));
+      agujas.forEach(function (a) { a.g.setAttribute("transform", "rotate(" + (a.d[2] + (a.d[3] - a.d[2]) * v).toFixed(2) + " " + a.d[0] + " " + a.d[1] + ")"); });
+      pedido = seVe ? requestAnimationFrame(cuadro) : 0;
+    }
+    new IntersectionObserver(function (e) { seVe = e[e.length - 1].isIntersecting; if (seVe && !pedido) pedido = requestAnimationFrame(cuadro); }).observe($(".oficios"));
+  }
+
   /* Cifras que cuentan una vez, al entrar en pantalla. */
   function cuentas() {
     if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -298,5 +313,5 @@
   }
 
   function probar(f) { try { f(); } catch (err) { console.error(err); } }
-  [personalizar, avance, versos, musica, llevarse, cuentas, simulador, mail, telefono, formulario].forEach(probar);
+  [personalizar, avance, versos, musica, llevarse, vumetros, cuentas, simulador, mail, telefono, formulario].forEach(probar);
 })();

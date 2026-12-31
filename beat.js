@@ -79,10 +79,20 @@
   document.addEventListener("cancion", function (e) { cancion = e.detail; panel.classList.toggle("tapado", !$("#sonido").hidden); actualizar(); });
   document.addEventListener("visibilitychange", actualizar);
 
+  /* Cuánto suena el beat ahora, de 0 a 1: mueve las agujas de los vúmetros. */
+  var muestra = null;
+  window.nivelBeat = function () {
+    if (!suena || !oido) return 0;
+    if (!muestra) muestra = new Float32Array(1024);
+    oido.getFloatTimeDomainData(muestra);
+    for (var i = 0, s = 0; i < 1024; i++) s += muestra[i] * muestra[i];
+    return Math.min(1.1, Math.sqrt(s / 1024) / .3);
+  };
+
   /* Primer toque en cualquier parte. Si fue sobre una canción, suena la canción. */
   var gestos = ["click", "touchend", "keydown"];
   function primero(e) {
-    if (e.target.closest && e.target.closest("#beat, #beat-escuchar, .tema, .inedito")) return;
+    if (e.target.closest && e.target.closest("#beat, #beat-escuchar, .tema, .inedito, #ver-video, #video-cuadro")) return;
     if (!quiere) return;
     if (!ctx) crear(); else actualizar();
     if (ctx.state === "running") soltar(); else ctx.resume().then(soltar, function () {});
