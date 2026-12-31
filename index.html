@@ -84,12 +84,35 @@
           <li><a class="tema" href="https://www.youtube.com/watch?v=WVwDuh6lrVM&amp;t=638s" data-video="WVwDuh6lrVM" data-inicio="638" data-pista="flashes" data-titulo="Flashes" data-portada="img/portada-trap-time.webp"><img src="img/portada-trap-time.webp" width="1000" height="1000" alt=""><span><strong>Flashes</strong><span>Con Mayro y BOGDAN, Trap Time, 2025</span></span><i class="play"><svg viewBox="0 0 12 14" aria-hidden="true"><path d="M0 0v14l12-7z"/></svg></i></a></li>
         </ul>
         <p class="nota" id="aviso-musica"></p>
-        <a class="linea" href="#ineditos">Escuchar siete demos inéditas</a>
         <nav class="plataformas" aria-label="Plataformas y redes"><a href="https://open.spotify.com/artist/5KGoGiyVIeFmZ9TvVEf6nN">Spotify</a>
         <a href="https://music.apple.com/es/artist/kiann/1741552532">Apple Music</a>
         <a href="https://www.youtube.com/@Kiannmusic">YouTube</a>
         <a href="https://www.instagram.com/bengoleaa_/">Instagram</a></nav>
       </div>
+    </div>
+  </section>
+
+  <section class="ineditos" id="ineditos" aria-labelledby="t-ineditos">
+    <div class="ineditos-cabeza">
+      <div>
+        <h2 id="t-ineditos">Todavía no salieron</h2>
+        <p class="fuerte">Siete demos inéditas, enteras. Poné una y seguí bajando: no se corta.</p>
+      </div>
+      <img src="img/demos.webp" width="1440" height="1080" loading="lazy" alt="Una carpeta llena de demos en la pantalla de una computadora. Solo se leen los archivos que llevan el nombre de Kiann">
+    </div>
+    <ol class="demos" id="demos">
+      <li class="demo" data-demo="prada" style="--c:#0a5a3c"><h3>PRADA</h3></li>
+      <li class="demo" data-demo="highway" style="--c:#b8400a"><h3>HIGHWAY</h3></li>
+      <li class="demo" data-demo="horny" style="--c:#a30f3f"><h3>HORNY</h3></li>
+      <li class="demo" data-demo="valero" style="--c:#0c5266"><h3>VALERO</h3></li>
+      <li class="demo" data-demo="blunt" style="--c:#4b5212"><h3>BLUNT</h3></li>
+      <li class="demo" data-demo="introvertida-extrovertida" style="--c:#5b2a9d"><h3>INTROVERTIDA-EXTROVERTIDA</h3></li>
+      <li class="demo" data-demo="pasatiempo" data-desde="99.05" data-canto="100" style="--c:#1d3fb0"><h3>PASATIEMPO</h3></li>
+    </ol>
+    <div class="mesa" id="mesa" hidden>
+      <div class="mesa-onda" id="mesa-onda"><canvas aria-hidden="true"></canvas><input type="range" id="mesa-barra" min="0" max="100" value="0" step="5"></div>
+      <div class="mesa-tiempos"><span id="mesa-va"></span><button type="button" id="mesa-marca" hidden></button><span id="mesa-total"></span></div>
+      <div class="mesa-pie"><a class="linea" id="mesa-mail" hidden>Escribirme por este tema</a><button class="linea" type="button" id="mesa-principio" hidden>Desde el principio</button><span id="mesa-aviso" role="status"></span></div>
     </div>
   </section>
 
@@ -272,30 +295,6 @@
       <p class="fuerte"><span class="si-suena">De hecho, el beat que está sonando ahora mismo</span><span class="no-suena">De hecho, este beat</span> nació en 20 minutos, exclusivamente para este portafolio.</p>
       <p>Gracias, Young.Dolla$ing.</p>
       <button class="panel" type="button" id="beat-escuchar"><span><svg viewBox="0 0 12 14" aria-hidden="true"><path class="no-suena" d="M0 0v14l12-7z"/><path class="si-suena" d="M0 0h4v14H0zM8 0h4v14H8z"/></svg><span class="no-suena">Escuchar el beat</span><span class="si-suena">Silenciar el beat</span></span></button>
-    </div>
-  </section>
-
-  <section class="ineditos" id="ineditos" aria-labelledby="t-ineditos">
-    <div class="ineditos-cabeza">
-      <div>
-        <h2 id="t-ineditos">Todavía no salieron</h2>
-        <p class="fuerte">Siete demos inéditas, enteras. Poné una y seguí bajando: no se corta.</p>
-      </div>
-      <img src="img/demos.webp" width="1440" height="1080" loading="lazy" alt="Una carpeta llena de demos en la pantalla de una computadora. Solo se leen los archivos que llevan el nombre de Kiann">
-    </div>
-    <ol class="demos" id="demos">
-      <li class="demo" data-demo="prada" style="--c:#0a5a3c"><h3>PRADA</h3></li>
-      <li class="demo" data-demo="highway" style="--c:#b8400a"><h3>HIGHWAY</h3></li>
-      <li class="demo" data-demo="horny" style="--c:#a30f3f"><h3>HORNY</h3></li>
-      <li class="demo" data-demo="valero" style="--c:#0c5266"><h3>VALERO</h3></li>
-      <li class="demo" data-demo="blunt" style="--c:#4b5212"><h3>BLUNT</h3></li>
-      <li class="demo" data-demo="introvertida-extrovertida" style="--c:#5b2a9d"><h3>INTROVERTIDA-EXTROVERTIDA</h3></li>
-      <li class="demo" data-demo="pasatiempo" data-desde="99.05" data-canto="100" style="--c:#1d3fb0"><h3>PASATIEMPO</h3></li>
-    </ol>
-    <div class="mesa" id="mesa" hidden>
-      <div class="mesa-onda" id="mesa-onda"><canvas aria-hidden="true"></canvas><input type="range" id="mesa-barra" min="0" max="100" value="0" step="5"></div>
-      <div class="mesa-tiempos"><span id="mesa-va"></span><button type="button" id="mesa-marca" hidden></button><span id="mesa-total"></span></div>
-      <div class="mesa-pie"><a class="linea" id="mesa-mail" hidden>Escribirme por este tema</a><button class="linea" type="button" id="mesa-principio" hidden>Desde el principio</button><span id="mesa-aviso" role="status"></span></div>
     </div>
   </section>
 
