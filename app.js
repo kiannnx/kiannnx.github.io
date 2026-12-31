@@ -134,6 +134,19 @@
     if (!embeds) pistas();
   }
 
+  /* Guardar el contacto y compartir la página. */
+  function llevarse() {
+    var WEB = "https://kiannnx.github.io/", guardar = $("#guardar"), boton = $("#compartir"), texto = boton.textContent, vuelve = 0;
+    if (document.documentElement.dataset.embeds === "off") { guardar.href = WEB + "kiann.vcf"; guardar.target = "_blank"; guardar.rel = "noopener"; }
+    function avisar(t) { boton.textContent = t; clearTimeout(vuelve); vuelve = setTimeout(function () { boton.textContent = texto; }, 2500); }
+    if (!navigator.share && !(navigator.clipboard && navigator.clipboard.writeText)) return;
+    boton.hidden = false;
+    boton.addEventListener("click", function () {
+      if (navigator.share) navigator.share({ title: "Kiann, artista y compositor", url: WEB }).catch(function () {});
+      else navigator.clipboard.writeText(WEB).then(function () { avisar("Enlace copiado"); }, function () { avisar(WEB); });
+    });
+  }
+
   /* Cifras que cuentan una vez, al entrar en pantalla. */
   function cuentas() {
     if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -181,6 +194,7 @@
     a.href = "mailto:" + valor;
     $("strong", a).textContent = valor;
     a.hidden = false;
+    var b = $("#sobre-mail a"); b.href = a.href; b.textContent = valor; $("#sobre-mail").hidden = false;
   }
 
   function telefono() {
@@ -284,5 +298,5 @@
   }
 
   function probar(f) { try { f(); } catch (err) { console.error(err); } }
-  [personalizar, avance, versos, musica, cuentas, simulador, mail, telefono, formulario].forEach(probar);
+  [personalizar, avance, versos, musica, llevarse, cuentas, simulador, mail, telefono, formulario].forEach(probar);
 })();

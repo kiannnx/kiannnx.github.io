@@ -18,6 +18,7 @@
 <meta property="og:image:alt" content="Kiann recostado bajo una luz blanca, en una habitación azul">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/icono.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"MusicGroup","name":"Kiann","description":"Artista y compositor de trap y urbano. De Mendoza, Argentina. En Marbella, España.","url":"https://kiannnx.github.io/","image":"https://kiannnx.github.io/img/og.jpg","genre":["Trap","Urbano"],"sameAs":["https://www.instagram.com/bengoleaa_/","https://open.spotify.com/artist/5KGoGiyVIeFmZ9TvVEf6nN","https://www.youtube.com/@Kiannmusic","https://music.apple.com/es/artist/kiann/1741552532","https://twitter.com/itskiannn_"],"album":[{"@type":"MusicAlbum","name":"Trap Time","datePublished":"2025","url":"https://open.spotify.com/album/3u8ktYVbwhVg2sBSnAQAF3"},{"@type":"MusicAlbum","name":"Perdón mamá, voy a ser artista","datePublished":"2025-04-19","url":"https://open.spotify.com/album/7nfDadwnzWiWO3dVJSSCqK"}]}</script>
 <link rel="preload" href="fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 <script src="config.js" defer></script>
@@ -51,6 +52,7 @@
       <img src="img/kiann-1200.webp" srcset="img/kiann-1200.webp 1200w, img/kiann-2160.webp 2160w" sizes="(min-width: 800px) 56vw, 100vw" width="2160" height="3836" fetchpriority="high"
            alt="Kiann visto desde abajo en luz azul, con gorra, un cigarrillo encendido y una pantalla blanca sobre la cabeza">
     </div>
+    <a class="portada-tele" href="#musica" tabindex="-1" aria-hidden="true"></a>
     <div class="portada-texto">
       <p class="para" id="para" hidden></p>
       <h1 id="nombre">Kiann</h1>
@@ -81,9 +83,10 @@
         </ul>
         <p class="nota" id="aviso-musica"></p>
         <a class="linea" href="#ineditos">Escuchar tres temas inéditos</a>
-        <nav class="plataformas" aria-label="Escuchar en plataformas"><a href="https://open.spotify.com/artist/5KGoGiyVIeFmZ9TvVEf6nN">Spotify</a>
+        <nav class="plataformas" aria-label="Plataformas y redes"><a href="https://open.spotify.com/artist/5KGoGiyVIeFmZ9TvVEf6nN">Spotify</a>
         <a href="https://music.apple.com/es/artist/kiann/1741552532">Apple Music</a>
-        <a href="https://www.youtube.com/@Kiannmusic">YouTube</a></nav>
+        <a href="https://www.youtube.com/@Kiannmusic">YouTube</a>
+        <a href="https://www.instagram.com/bengoleaa_/">Instagram</a></nav>
       </div>
     </div>
   </section>
@@ -114,6 +117,8 @@
       <dl>
         <div><dt>Base</dt><dd>Marbella, España</dd></div>
         <div><dt>En plataformas</dt><dd>Desde 2023</dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/bengoleaa_/">@bengoleaa_</a></dd></div>
+        <div id="sobre-mail" hidden><dt>Mail</dt><dd><a></a></dd></div>
         <div><dt>Equipo</dt><dd>Young.Dolla$ing, productor y mi mano derecha, y una red de beatmakers y productores jóvenes. Nos llamamos SixtyRecords: es el nombre simbólico del equipo, no un sello ni una empresa.</dd></div>
       </dl>
     </div>
@@ -301,6 +306,7 @@
       <a id="canal-telefono" hidden><span>Teléfono</span><strong></strong></a>
       <a href="https://www.instagram.com/bengoleaa_/"><span>Instagram</span><strong>@bengoleaa_</strong></a>
     </div>
+    <div class="acciones contacto-mas"><a class="linea" id="guardar" href="kiann.vcf">Guardar mi contacto</a><button class="linea" type="button" id="compartir" hidden>Compartir esta página</button></div>
 
     <form id="formulario" method="post" novalidate hidden>
       <div class="campo">
