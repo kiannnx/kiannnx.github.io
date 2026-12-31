@@ -21,13 +21,14 @@
 
   var temas = Array.from(lista.children).filter(function (f) { return DEMOS[f.dataset.demo]; }).map(function (fila) {
     var k = fila.dataset.demo, h = fila.querySelector("h3"), b = document.createElement("button"), d = DEMOS[k];
-    var t = { k: k, fila: fila, boton: b, nombre: h.textContent, dura: d.dura, color: getComputedStyle(fila).getPropertyValue("--c").trim(), desde: +fila.dataset.desde || 0, canto: +fila.dataset.canto || 0, url: fuera ? "" : "audio/demo-" + k + ".mp3" };
+    var t = { k: k, fila: fila, boton: b, nombre: h.textContent, dura: d.dura, color: getComputedStyle(fila).getPropertyValue("--c").trim(), desde: +fila.dataset.desde || 0, canto: +fila.dataset.canto || 0, corta: fila.dataset.corta ? ", " + fila.dataset.corta : "", url: fuera ? "" : "audio/demo-" + k + ".mp3" };
     t.onda = Array.from(d.onda, function (c) { return ABC.indexOf(c) / 63; });
     t.en = t.desde;
     b.type = "button";
     b.innerHTML = '<span class="demo-nombre"></span><span class="demo-dura">' + min(t.dura) + '</span><span class="demo-icono">' + ICONO + "</span>";
     b.firstChild.textContent = t.nombre; b.style.setProperty("--ancho", d.ancho);
     h.replaceChildren(b);
+    var nota = fila.querySelector(".demo-nota"); if (nota) b.setAttribute("aria-describedby", nota.id);
     b.addEventListener("click", function () { if (t === actual && suena()) pausar(); else if (t === actual) sonar(); else tocar(t, t.desde); });
     return t;
   });
@@ -147,7 +148,7 @@
   function mostrar() {
     var t = actual, p = t.en / t.dura;
     va.textContent = min(t.en);
-    miniTiempo.textContent = min(t.en) + " de " + min(t.dura);
+    miniTiempo.textContent = min(t.en) + " de " + min(t.dura) + t.corta;
     tira.style.setProperty("--p", p.toFixed(4));
     if (document.activeElement !== barra || suena()) barra.value = Math.round(t.en);
     barra.setAttribute("aria-valuetext", min(t.en) + " de " + min(t.dura));

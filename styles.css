@@ -207,6 +207,8 @@ html:not(.con-beat) .si-suena, .con-beat .no-suena { display: none; }
 .demo-icono svg { width: 46%; fill: currentColor; }
 .demo:not(.suena) .alto, .demo.suena .va, .mini:not(.suena) .alto, .mini.suena .va { display: none; }
 .ineditos[data-suena]:not([data-suena=""]) .demo:not(.activa) h3 button:not(:hover, :focus-visible) { opacity: .7; }
+.demo-nota { margin: -4px 0 16px; font-weight: 600; transition: opacity .4s; }
+.ineditos[data-suena]:not([data-suena=""]) .demo:not(.activa) .demo-nota { opacity: .85; }
 /* Aro de carga, solo si tarda */
 .carga .demo-icono::after, .carga #mini-play::after { content: ""; position: absolute; inset: -6px; border: 3px solid; border-color: #fff transparent; border-radius: 50%; opacity: 0; animation: aro .9s .35s linear infinite; }
 .mesa { padding: 2px 0 14px; }
